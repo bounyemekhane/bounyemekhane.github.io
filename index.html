@@ -2,9 +2,17 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ne Yesek? · Boğaziçi yemekhane menüsü</title>
 <meta name="theme-color" content="#FFF8EC">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikon/ikon.svg" type="image/svg+xml">
+<link rel="icon" href="ikon/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ne Yesek?">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="Boğaziçi Üniversitesi yemekhanesinin günlük menüsü, yemek puanları ve kampüs durumu.">
 <style>
   @property --vurgu { syntax: "<color>"; inherits: true; initial-value: #1E7A85; }
@@ -41,7 +49,7 @@
   /* ---------- Kapak ---------- */
   .kapak {
     position: fixed; inset: 0; z-index: 30; background: var(--krem); overflow-y: auto;
-    display: flex; align-items: center; justify-content: center; padding: 24px 20px;
+    display: flex; align-items: center; justify-content: center; padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
     transition: opacity .35s ease, transform .35s ease;
   }
   .kapak.kapaniyor { opacity: 0; transform: scale(1.02); pointer-events: none; }
@@ -59,15 +67,19 @@
   .buyuk-dugme:active { transform: scale(.98); }
   .buyuk-dugme:hover { filter: brightness(1.06); }
   .metin-dugme { display: inline-block; margin-top: 14px; border: 0; background: none; color: #1E7A85; font-weight: 700; font-size: 1.02rem; padding: 10px 14px; cursor: pointer; }
+  .ana-ekran { margin: 18px auto 0; max-width: 340px; display: flex; align-items: center; gap: 10px; text-align: left; background: #fff; border-radius: 14px; padding: 10px 12px; font-size: .86rem; color: var(--soluk); box-shadow: var(--golge); }
+  .ana-ekran svg { flex: none; width: 22px; height: 22px; color: #1E7A85; }
+  .ana-ekran b { color: var(--yazi); }
+  .ana-ekran button { flex: none; margin-left: auto; border: 0; background: #D7EEF0; color: #135A62; font-weight: 700; border-radius: 10px; padding: 7px 10px; cursor: pointer; }
   .kapak .resmi-degil { margin: 22px 0 0; font-size: .8rem; color: #9A948A; }
 
   /* ---------- Üst kısım ---------- */
-  header { max-width: 640px; margin: 0 auto; padding: 18px 16px 6px; display: flex; align-items: center; gap: 12px; }
+  header { max-width: 640px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 16px 6px; display: flex; align-items: center; gap: 12px; }
   header .logo { width: 44px; height: 44px; border-radius: 13px; box-shadow: none; background: var(--vurgu); color: var(--vurgu-ustu); }
   header .logo svg { width: 24px; height: 24px; }
   header h1 { margin: 0; font-size: 1.3rem; letter-spacing: -.2px; line-height: 1.15; }
   header p { margin: 1px 0 0; color: var(--soluk); font-size: .9rem; }
-  main { max-width: 640px; margin: 0 auto; padding: 8px 12px 40px; }
+  main { max-width: 640px; margin: 0 auto; padding: 8px 12px calc(40px + env(safe-area-inset-bottom)); }
 
   /* ---------- Öğün sekmeleri ---------- */
   .sekmeler { display: flex; gap: 6px; margin: 4px -12px 8px; position: sticky; top: 0; background: var(--zemin); padding: 10px 12px; z-index: 5; }
@@ -191,6 +203,7 @@
     <div class="rozetler"><span class="r1">Menü</span><span class="r2">Puanlar</span><span class="r3">Paket ve tatlı durumu</span></div>
     <button type="button" class="buyuk-dugme" id="kapak-giris">Boun mailinle giriş yap</button>
     <button type="button" class="metin-dugme" id="kapak-gez">Şimdilik menüye göz at</button>
+    <div class="ana-ekran" id="ana-ekran" hidden></div>
     <p class="resmi-degil">Öğrenciler tarafından yapılmıştır, resmi site değildir.</p>
   </div>
 </div>
@@ -567,7 +580,8 @@ function kod_kutusu_ciz(eposta, mesaj = null) {
   const form = el("form", {}, kod, el("button", { type: "submit", class: "dugme" }, "Giriş yap"));
   const geri = el("button", { type: "button", class: "dugme ikincil" }, "Adresi değiştir");
   geri.addEventListener("click", () => giris_kutusu_ciz(true));
-  kutu.append(el("span", {}, eposta + " adresine bir kod gönderdik. Maildeki kodu buraya yaz. Gelmediyse gereksiz klasörüne bak."), form, geri);
+  kutu.append(el("span", {}, eposta + " adresine bir kod gönderdik. Maildeki kodu buraya yaz. Gelmediyse gereksiz klasörüne bak."
+    + (uygulamada ? " Maildeki linke basma: link tarayıcıda açılır, bu uygulamada giriş yapmış olmazsın." : "")), form, geri);
   if (mesaj) kutu.append(mesaj);
   form.addEventListener("submit", async (olay) => {
     olay.preventDefault();
@@ -666,6 +680,44 @@ function kapagi_kapat() {
 }
 
 document.getElementById("kapak-gez").addEventListener("click", kapagi_kapat);
+
+// ---------------- Uygulama olarak kurma (PWA) ----------------
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(e => console.warn("Önbellek kurulamadı", e)));
+}
+const uygulamada = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const iphone_mu = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+let kurulumIstegi = null;
+const ANA_EKRAN_IKON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 8v6M9 11h6"/></svg>';
+const PAYLAS_IKON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;vertical-align:-2px"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+
+function ana_ekran_ipucu() {
+  const kutu = document.getElementById("ana-ekran");
+  if (uygulamada) { kutu.hidden = true; return; }
+  kutu.innerHTML = ANA_EKRAN_IKON;
+  const yazi = el("span");
+  if (kurulumIstegi) {
+    yazi.append(el("b", {}, "Ana ekrana ekle"), ", uygulama gibi açılsın.");
+    const d = el("button", { type: "button" }, "Ekle");
+    d.addEventListener("click", async () => {
+      kurulumIstegi.prompt();
+      await kurulumIstegi.userChoice.catch(() => null);
+      kurulumIstegi = null;
+      ana_ekran_ipucu();
+    });
+    kutu.append(yazi, d);
+  } else if (iphone_mu) {
+    yazi.innerHTML = "<b>Ana ekrana ekle:</b> Safari'de Paylaş " + PAYLAS_IKON + " düğmesine, sonra <b>Ana Ekrana Ekle</b>'ye dokun.";
+    kutu.append(yazi);
+  } else {
+    yazi.innerHTML = "<b>Ana ekrana ekle:</b> tarayıcı menüsünden (⋮) <b>Ana ekrana ekle</b>'yi seç.";
+    kutu.append(yazi);
+  }
+  kutu.hidden = false;
+}
+addEventListener("beforeinstallprompt", (olay) => { olay.preventDefault(); kurulumIstegi = olay; ana_ekran_ipucu(); });
+addEventListener("appinstalled", () => { kurulumIstegi = null; document.getElementById("ana-ekran").hidden = true; });
+ana_ekran_ipucu();
 document.getElementById("kapak-giris").addEventListener("click", () => {
   kapagi_kapat();
   if (db && dbHazir) { giris_kutusu_ciz(true); setTimeout(giris_kutusuna_git, 360); }
