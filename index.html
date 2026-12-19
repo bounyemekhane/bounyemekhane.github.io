@@ -73,6 +73,8 @@
   .secenekler button.secili.orta { background: #fff6e8; border-color: #e0a100; color: var(--uyari); font-weight: 600; }
   .secenekler button.secili.kotu { background: #fdecea; border-color: #b3261e; color: #b3261e; font-weight: 600; }
   .durum .ipucu { font-size: .8rem; color: var(--soluk); margin: 6px 0 0; }
+  #bildirim { position: fixed; left: 12px; right: 12px; bottom: 16px; max-width: 616px; margin: 0 auto; background: #1d232b; color: #fff; border-radius: 12px; padding: 12px 14px; z-index: 10; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+  #bildirim small { display: block; opacity: .7; margin-top: 4px; font-size: .75rem; word-break: break-word; }
   .not { background: #fff6e8; border: 1px solid #f0d9b5; color: var(--uyari); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: .92rem; }
   .bos { text-align: center; color: var(--soluk); padding: 30px 10px; }
   footer { text-align: center; color: var(--soluk); font-size: .82rem; margin-top: 20px; }
@@ -250,6 +252,40 @@ async function benim_puanlarimi_getir() {
   puanlari_boya();
 }
 
+// Ekranın altında kısa bir bildirim; hata ayrıntısı küçük yazıyla eklenir (sorun bildirirken ekran görüntüsü işe yarasın diye).
+function bildir(metin, hata = null) {
+  let kutu = document.getElementById("bildirim");
+  if (!kutu) { kutu = el("div", { id: "bildirim", role: "status" }); document.body.append(kutu); }
+  kutu.replaceChildren(el("div", {}, metin));
+  if (hata) kutu.append(el("small", {}, [hata.status, hata.code, hata.message].filter(Boolean).join(" · ")));
+  kutu.hidden = false;
+  clearTimeout(kutu._zaman);
+  kutu._zaman = setTimeout(() => { kutu.hidden = true; }, 10000);
+}
+
+function oturum_hatasi_mi(h) {
+  return h && (h.status === 401 || h.code === "PGRST301" || h.code === "PGRST303" || /jwt|token/i.test(h.message || ""));
+}
+
+// Yazma isteğini gönderir; oturum süresi dolmuşsa bir kez yenileyip tekrar dener.
+// Yenilenemiyorsa kullanıcıyı çıkarıp tekrar giriş ister ve "oturum" döner.
+async function oturumla_yaz(istek) {
+  let { error, status } = await istek();
+  if (error) error.status = status;
+  if (!oturum_hatasi_mi(error)) return error || null;
+  const { error: yenilemeHatasi } = await db.auth.refreshSession();
+  if (!yenilemeHatasi) {
+    ({ error, status } = await istek());
+    if (error) error.status = status;
+    if (!oturum_hatasi_mi(error)) return error || null;
+  }
+  await db.auth.signOut({ scope: "local" });
+  oturum = null;
+  giris_kutusu_ciz(true, el("p", { class: "hata" }, "Oturumun sona ermiş. Lütfen tekrar giriş yap."));
+  document.getElementById("giris").scrollIntoView({ behavior: "smooth", block: "center" });
+  return "oturum";
+}
+
 async function puan_ver(id, puan) {
   if (!oturum) {
     giris_kutusu_ciz(true);
@@ -259,13 +295,13 @@ async function puan_ver(id, puan) {
   const onceki = benimPuanlarim[id];
   benimPuanlarim[id] = puan;
   puanlari_boya();
-  const { error } = await db.from("puanlar").upsert(
+  const error = await oturumla_yaz(() => db.from("puanlar").upsert(
     { yemek_id: id, puan, tarih: bugun_istanbul() },
-    { onConflict: "kullanici,yemek_id,tarih" });
+    { onConflict: "kullanici,yemek_id,tarih" }));
   if (error) {
     if (onceki) benimPuanlarim[id] = onceki; else delete benimPuanlarim[id];
     puanlari_boya();
-    alert("Puan kaydedilemedi. Lütfen tekrar dene.");
+    if (error !== "oturum") bildir("Puan kaydedilemedi. Lütfen tekrar dene.", error);
     return;
   }
   ortalamalari_getir();
@@ -400,7 +436,9 @@ async function durum_bildir(tur, deger) {
     document.getElementById("giris").scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
-  const { error } = await db.from("kampus_durumu").insert({ kampus: seciliKampus, tur, deger });
+  const error = await oturumla_yaz(() => db.from("kampus_durumu").insert({ kampus: seciliKampus, tur, deger }));
+  if (error === "oturum") return;
+  if (error && error.code !== "42501") bildir("Bildirim kaydedilemedi. Lütfen tekrar dene.", error);
   durumMesaji = error
     ? el("p", { class: "ipucu" }, error.code === "42501"
         ? "Bu konuyu az önce bildirdin. 2 dakika sonra tekrar bildirebilirsin."
@@ -448,8 +486,9 @@ async function basla() {
   ogun_goster(menu, acik);
 
   if (db) {
-    const { data } = await db.auth.getSession();
+    const { data, error: oturumHatasi } = await db.auth.getSession();
     oturum = data.session;
+    if (oturumHatasi) console.warn("Oturum okunamadı", oturumHatasi);
     db.auth.onAuthStateChange((_olay, yeni) => {
       const degisti = (oturum?.user?.id) !== (yeni?.user?.id);
       oturum = yeni;
