@@ -1,0 +1,37 @@
+name: Günün menüsünü çek
+
+on:
+  schedule:
+    # Türkiye saatiyle 06:30, 08:30 ve 10:30 (GitHub saatleri UTC yazar)
+    - cron: "30 3,5,7 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: menu
+  cancel-in-progress: false
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Menüyü çek
+        run: python scripts/menu_cek.py
+      - name: Değiştiyse kaydet
+        run: |
+          git add data
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok."
+            exit 0
+          fi
+          git config user.name "menu-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Menü: $(date +%Y-%m-%d)"
+          git push
