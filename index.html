@@ -289,9 +289,11 @@ function giris_kutusu_ciz(formAcik = false, mesaj = null) {
     kutu.append(el("span", {}, "Puan vermek için Boğaziçi e-postanla giriş yap. "), ac);
     return;
   }
+  const kayitli = localStorage.getItem("eposta") || "";
   const girdi = el("input", { type: "email", placeholder: "ad.soyad@std.bogazici.edu.tr", autocomplete: "email", required: "" });
-  const form = el("form", {}, girdi, el("button", { type: "submit", class: "dugme" }, "Giriş linki gönder"));
-  kutu.append(el("span", {}, "Boğaziçi e-posta adresini yaz, sana bir giriş linki gönderelim. Şifre yok."), form);
+  girdi.value = kayitli;
+  const form = el("form", {}, girdi, el("button", { type: "submit", class: "dugme" }, "Kod gönder"));
+  kutu.append(el("span", {}, "Boğaziçi e-posta adresini yaz, sana bir giriş kodu gönderelim. Şifre yok."), form);
   if (mesaj) kutu.append(mesaj);
   form.addEventListener("submit", async (olay) => {
     olay.preventDefault();
@@ -301,13 +303,37 @@ function giris_kutusu_ciz(formAcik = false, mesaj = null) {
       return;
     }
     form.querySelector("button").disabled = true;
+    localStorage.setItem("eposta", eposta);
     const { error } = await db.auth.signInWithOtp({
       email: eposta,
       options: { emailRedirectTo: location.origin + location.pathname },
     });
-    giris_kutusu_ciz(true, error
-      ? el("p", { class: "hata" }, "Link gönderilemedi: " + (error.message || "bilinmeyen hata") + ". Biraz sonra tekrar dene.")
-      : el("p", { class: "ok" }, eposta + " adresine giriş linki gönderdik. Linke bu cihazdan tıkla. Gelmediyse gereksiz klasörüne bak."));
+    if (error) {
+      giris_kutusu_ciz(true, el("p", { class: "hata" }, "Kod gönderilemedi: " + (error.message || "bilinmeyen hata") + ". Biraz sonra tekrar dene."));
+      return;
+    }
+    kod_kutusu_ciz(eposta);
+  });
+}
+
+// Maildeki kodu bu sayfaya yazınca giriş, linkin hangi tarayıcıda açıldığından bağımsız olarak bu tarayıcıda kalır.
+function kod_kutusu_ciz(eposta, mesaj = null) {
+  const kutu = document.getElementById("giris");
+  kutu.replaceChildren();
+  const kod = el("input", { type: "text", inputmode: "numeric", autocomplete: "one-time-code", placeholder: "Kod", maxlength: "10", required: "" });
+  const form = el("form", {}, kod, el("button", { type: "submit", class: "dugme" }, "Giriş yap"));
+  const geri = el("button", { type: "button", class: "dugme ikincil" }, "Adresi değiştir");
+  geri.addEventListener("click", () => giris_kutusu_ciz(true));
+  kutu.append(el("span", {}, eposta + " adresine bir kod gönderdik. Maildeki kodu buraya yaz. Gelmediyse gereksiz klasörüne bak."), form, geri);
+  if (mesaj) kutu.append(mesaj);
+  form.addEventListener("submit", async (olay) => {
+    olay.preventDefault();
+    const token = kod.value.replace(/\D/g, "");
+    if (token.length < 6) { kod_kutusu_ciz(eposta, el("p", { class: "hata" }, "Kod en az 6 haneli olmalı.")); return; }
+    form.querySelector("button").disabled = true;
+    const { error } = await db.auth.verifyOtp({ email: eposta, token, type: "email" });
+    if (error) kod_kutusu_ciz(eposta, el("p", { class: "hata" }, "Kod yanlış ya da süresi dolmuş. Tekrar dene ya da yeni kod iste."));
+    // Başarılıysa onAuthStateChange giriş kutusunu kendisi günceller.
   });
 }
 
