@@ -58,6 +58,21 @@
   .yildizlar button.dolu { color: #e0a100; }
   .yildizlar button:disabled { cursor: default; }
   .ortalama { color: var(--soluk); font-size: .82rem; white-space: nowrap; }
+  .durum { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+  .durum h2 { margin: 0 0 8px; font-size: 1rem; }
+  .kampusler { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 6px; scrollbar-width: none; }
+  .kampusler::-webkit-scrollbar { display: none; }
+  .kampusler button { flex: none; border: 1px solid var(--cizgi); background: var(--zemin); color: var(--yazi); padding: 6px 10px; border-radius: 99px; font: inherit; font-size: .85rem; cursor: pointer; }
+  .kampusler button[aria-pressed="true"] { background: var(--mavi); border-color: var(--mavi); color: #fff; }
+  .durum-satir { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px dashed var(--cizgi); flex-wrap: wrap; }
+  .durum-satir .ad { font-weight: 600; }
+  .durum-satir .bilgi { display: block; font-weight: 400; font-size: .8rem; color: var(--soluk); }
+  .secenekler { display: flex; gap: 4px; }
+  .secenekler button { border: 1px solid var(--cizgi); background: var(--kart); color: var(--yazi); padding: 7px 10px; border-radius: 9px; font: inherit; font-size: .85rem; cursor: pointer; }
+  .secenekler button.secili.iyi { background: #e5f3ea; border-color: var(--yesil); color: var(--yesil); font-weight: 600; }
+  .secenekler button.secili.orta { background: #fff6e8; border-color: #e0a100; color: var(--uyari); font-weight: 600; }
+  .secenekler button.secili.kotu { background: #fdecea; border-color: #b3261e; color: #b3261e; font-weight: 600; }
+  .durum .ipucu { font-size: .8rem; color: var(--soluk); margin: 6px 0 0; }
   .not { background: #fff6e8; border: 1px solid #f0d9b5; color: var(--uyari); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: .92rem; }
   .bos { text-align: center; color: var(--soluk); padding: 30px 10px; }
   footer { text-align: center; color: var(--soluk); font-size: .82rem; margin-top: 20px; }
@@ -74,6 +89,7 @@
 <main>
   <div id="uyari"></div>
   <div id="giris" class="giris" hidden></div>
+  <section id="durum" class="durum" hidden></section>
   <nav class="sekmeler" id="sekmeler" role="tablist"></nav>
   <section id="icerik"><p class="bos">Menü yükleniyor…</p></section>
   <footer>
@@ -295,6 +311,78 @@ function giris_kutusu_ciz(formAcik = false, mesaj = null) {
   });
 }
 
+// ---------------- Kampüs canlı durumu ----------------
+const KAMPUSLER = [["guney", "Güney"], ["kuzey", "Kuzey"], ["hisar", "Hisar"], ["saritepe", "Sarıtepe (Kilyos)"],
+  ["kandilli", "Kandilli"], ["anadolu_hisari", "Anadolu Hisarı"]];
+const DURUM_TURLERI = [
+  ["paket", "Paket kaldı mı?", [["var", "Var", "iyi"], ["bitti", "Bitti", "kotu"]]],
+  ["tatli", "Tatlı bitti mi?", [["var", "Var", "iyi"], ["bitti", "Bitti", "kotu"]]],
+  ["yogunluk", "Yoğunluk", [["bos", "Boş", "iyi"], ["normal", "Normal", "orta"], ["kalabalik", "Kalabalık", "kotu"]]],
+];
+let seciliKampus = localStorage.getItem("kampus") || "guney";
+let durumlar = [];
+let durumMesaji = null;
+let durumHazir = false;
+
+function kac_dk_once(zaman) {
+  const dk = Math.max(0, Math.round((Date.now() - new Date(zaman).getTime()) / 60000));
+  return dk < 1 ? "az önce" : dk + " dk önce";
+}
+
+function durum_ciz() {
+  const kutu = document.getElementById("durum");
+  if (!db || !dbHazir || !durumHazir) { kutu.hidden = true; return; }
+  kutu.hidden = false;
+  kutu.replaceChildren(el("h2", {}, "Kampüste şu an"));
+  const satirKampus = el("div", { class: "kampusler" });
+  for (const [kod, ad] of KAMPUSLER) {
+    const d = el("button", { type: "button", "aria-pressed": String(kod === seciliKampus) }, ad);
+    d.addEventListener("click", () => { seciliKampus = kod; localStorage.setItem("kampus", kod); durumMesaji = null; durum_ciz(); });
+    satirKampus.append(d);
+  }
+  kutu.append(satirKampus);
+  for (const [tur, soru, secenekler] of DURUM_TURLERI) {
+    const son = durumlar.find(r => r.kampus === seciliKampus && r.tur === tur);
+    const etiket = son ? secenekler.find(x => x[0] === son.deger)?.[1] : null;
+    const bilgi = son
+      ? etiket + " · " + kac_dk_once(son.zaman) + (son.ayni_bildirim > 1 ? " · " + son.ayni_bildirim + " kişi" : "")
+      : "Son 1 saatte bildirim yok";
+    const grup = el("div", { class: "secenekler" });
+    for (const [deger, yazi, renk] of secenekler) {
+      const d = el("button", { type: "button", class: (son && son.deger === deger) ? "secili " + renk : "" }, yazi);
+      d.addEventListener("click", () => durum_bildir(tur, deger));
+      grup.append(d);
+    }
+    kutu.append(el("div", { class: "durum-satir" }, el("span", { class: "ad" }, soru, el("span", { class: "bilgi" }, bilgi)), grup));
+  }
+  kutu.append(durumMesaji || el("p", { class: "ipucu" }, oturum
+    ? "Yemekhanedeysen gördüğünü tek dokunuşla bildir."
+    : "Bildirmek için giriş yapman gerekiyor. Durumu herkes görebilir."));
+}
+
+async function durumlari_getir() {
+  if (!db || !dbHazir) return;
+  const { data, error } = await db.rpc("kampus_durumlari");
+  durumHazir = !error;
+  if (!error) durumlar = data;
+  durum_ciz();
+}
+
+async function durum_bildir(tur, deger) {
+  if (!oturum) {
+    giris_kutusu_ciz(true);
+    document.getElementById("giris").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  const { error } = await db.from("kampus_durumu").insert({ kampus: seciliKampus, tur, deger });
+  durumMesaji = error
+    ? el("p", { class: "ipucu" }, error.code === "42501"
+        ? "Bu konuyu az önce bildirdin. 2 dakika sonra tekrar bildirebilirsin."
+        : "Bildirim kaydedilemedi. Lütfen tekrar dene.")
+    : el("p", { class: "ipucu" }, "Teşekkürler, bildirimin eklendi.");
+  await durumlari_getir();
+}
+
 async function basla() {
   let menu;
   try {
@@ -339,10 +427,13 @@ async function basla() {
     db.auth.onAuthStateChange((_olay, yeni) => {
       const degisti = (oturum?.user?.id) !== (yeni?.user?.id);
       oturum = yeni;
-      if (degisti) { giris_kutusu_ciz(); benim_puanlarimi_getir(); }
+      if (degisti) { giris_kutusu_ciz(); benim_puanlarimi_getir(); durum_ciz(); }
     });
     giris_kutusu_ciz();
     await Promise.all([ortalamalari_getir(), benim_puanlarimi_getir()]);
+    await durumlari_getir();
+    setInterval(() => { if (!document.hidden) durumlari_getir(); }, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) durumlari_getir(); });
   }
 }
 
