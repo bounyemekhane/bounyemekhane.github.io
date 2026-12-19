@@ -18,6 +18,7 @@
     --uyari: #a35b00;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     margin: 0; background: var(--zemin); color: var(--yazi);
     font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -43,6 +44,20 @@
   .yemek { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; border-bottom: 1px dashed var(--cizgi); }
   .bolum .yemek:last-child { border-bottom: 0; }
   .yemek .kcal { color: var(--soluk); font-size: .82rem; white-space: nowrap; }
+  .giris { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; font-size: .93rem; }
+  .giris form { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .giris input { flex: 1 1 200px; padding: 10px 12px; border: 1px solid var(--cizgi); border-radius: 10px; font: inherit; }
+  .dugme { border: 0; background: var(--mavi); color: #fff; padding: 10px 14px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; }
+  .dugme.ikincil { background: transparent; color: var(--mavi); padding: 4px 6px; font-weight: 500; text-decoration: underline; }
+  .giris .hata { color: #b3261e; margin: 6px 0 0; }
+  .giris .ok { color: var(--yesil); margin: 6px 0 0; }
+  .yemek { flex-wrap: wrap; }
+  .puan { flex-basis: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+  .yildizlar { display: flex; gap: 2px; }
+  .yildizlar button { border: 0; background: none; padding: 2px 3px; font-size: 1.45rem; line-height: 1; color: #d6d2c8; cursor: pointer; }
+  .yildizlar button.dolu { color: #e0a100; }
+  .yildizlar button:disabled { cursor: default; }
+  .ortalama { color: var(--soluk); font-size: .82rem; white-space: nowrap; }
   .not { background: #fff6e8; border: 1px solid #f0d9b5; color: var(--uyari); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: .92rem; }
   .bos { text-align: center; color: var(--soluk); padding: 30px 10px; }
   footer { text-align: center; color: var(--soluk); font-size: .82rem; margin-top: 20px; }
@@ -58,6 +73,7 @@
 </header>
 <main>
   <div id="uyari"></div>
+  <div id="giris" class="giris" hidden></div>
   <nav class="sekmeler" id="sekmeler" role="tablist"></nav>
   <section id="icerik"><p class="bos">Menü yükleniyor…</p></section>
   <footer>
@@ -70,9 +86,14 @@
   </footer>
 </main>
 
+<script src="vendor/supabase.js"></script>
 <script>
+// ---- Supabase ayarları (anon/publishable anahtar herkese açık olacak şekilde tasarlanmıştır) ----
+const SUPABASE_URL = "https://onlxnjoxlcljoboqlkci.supabase.co";
+const SUPABASE_ANAHTAR = "";  // Supabase > Project Settings > API Keys > anon / publishable key
+
 // Pişen yemekler puanlanır: çorba, ana yemek, yardımcı yemek ve tatlılar.
-// İçecek, meyve gibi hazır ürünler puanlanmaz. (Puan düğmeleri sonraki adımda gelecek.)
+// İçecek, meyve gibi hazır ürünler puanlanmaz.
 const TATLI_KELIMELERI = ["tatlı", "tatlısı", "kemalpaşa", "sütlaç", "puding", "muhallebi", "keşkül", "baklava",
   "revani", "helva", "kek", "kadayıf", "künefe", "şekerpare", "tulumba", "kazandibi", "aşure", "trileçe",
   "brownie", "cheesecake", "pasta", "kurabiye", "lokma", "dondurma", "güllaç", "profiterol", "supangle",
@@ -128,7 +149,7 @@ function kart_ciz(kart) {
     for (const y of b.yemekler) {
       const satir = el("div", { class: "yemek", "data-id": y.id }, el("span", {}, y.ad),
         y.kcal ? el("span", { class: "kcal" }, y.kcal + " kcal") : null);
-      satir.dataset.puanlanabilir = puanlanabilir_mi(b.ad, y.ad) ? "1" : "0";
+      if (puanlanabilir_mi(b.ad, y.ad)) satir.append(puan_satiri(y.id));
       bolum.append(satir);
     }
     k.append(bolum);
@@ -147,6 +168,123 @@ function ogun_goster(menu, no) {
     return;
   }
   for (const kart of ogun.kartlar) icerik.append(kart_ciz(kart));
+  puanlari_boya();
+}
+
+// ---------------- Giriş ve puanlama ----------------
+const db = (SUPABASE_ANAHTAR && window.supabase)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANAHTAR, { auth: { flowType: "implicit", detectSessionInUrl: true, persistSession: true } })
+  : null;
+const BOUN_EPOSTA = /^[^@\s]+@([a-z0-9-]+\.)*bogazici\.edu\.tr$/i;
+let oturum = null;          // giriş yapan kişinin oturumu
+let puanVerilebilir = false; // gösterilen menü bugünün menüsü mü
+const benimPuanlarim = {};  // yemek_id -> 1..5
+const ortalamalar = {};     // yemek_id -> {ortalama, oy_sayisi}
+let menuYemekleri = [];
+
+function puan_satiri(id) {
+  const yildizlar = el("div", { class: "yildizlar", role: "group", "aria-label": "Puan ver" });
+  for (let i = 1; i <= 5; i++) {
+    const d = el("button", { type: "button", "data-puan": i, "aria-label": i + " yıldız" }, "★");
+    d.addEventListener("click", () => puan_ver(id, i));
+    yildizlar.append(d);
+  }
+  return el("div", { class: "puan", "data-puan-id": id }, yildizlar, el("span", { class: "ortalama" }));
+}
+
+function puanlari_boya() {
+  for (const satir of document.querySelectorAll("[data-puan-id]")) {
+    satir.hidden = !db;
+    const id = Number(satir.dataset.puanId);
+    const benim = benimPuanlarim[id] || 0;
+    for (const d of satir.querySelectorAll("button")) {
+      d.classList.toggle("dolu", Number(d.dataset.puan) <= benim);
+      d.disabled = !db || !puanVerilebilir;
+    }
+    const o = ortalamalar[id];
+    satir.querySelector(".ortalama").textContent = o
+      ? "Ort. " + String(o.ortalama).replace(".", ",") + " · " + o.oy_sayisi + " oy"
+      : (db ? "Henüz oy yok" : "");
+  }
+}
+
+async function ortalamalari_getir() {
+  if (!db || menuYemekleri.length === 0) return;
+  const { data, error } = await db.rpc("yemek_ortalamalari", { yemekler: menuYemekleri });
+  if (error) { console.warn("Ortalamalar alınamadı", error); return; }
+  for (const k of Object.keys(ortalamalar)) delete ortalamalar[k];
+  for (const r of data) ortalamalar[r.yemek_id] = r;
+  puanlari_boya();
+}
+
+async function benim_puanlarimi_getir() {
+  for (const k of Object.keys(benimPuanlarim)) delete benimPuanlarim[k];
+  if (db && oturum) {
+    const { data, error } = await db.from("puanlar").select("yemek_id, puan").eq("tarih", bugun_istanbul());
+    if (!error) for (const r of data) benimPuanlarim[r.yemek_id] = r.puan;
+  }
+  puanlari_boya();
+}
+
+async function puan_ver(id, puan) {
+  if (!oturum) {
+    giris_kutusu_ciz(true);
+    document.getElementById("giris").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  const onceki = benimPuanlarim[id];
+  benimPuanlarim[id] = puan;
+  puanlari_boya();
+  const { error } = await db.from("puanlar").upsert(
+    { yemek_id: id, puan, tarih: bugun_istanbul() },
+    { onConflict: "kullanici,yemek_id,tarih" });
+  if (error) {
+    if (onceki) benimPuanlarim[id] = onceki; else delete benimPuanlarim[id];
+    puanlari_boya();
+    alert("Puan kaydedilemedi. Lütfen tekrar dene.");
+    return;
+  }
+  ortalamalari_getir();
+}
+
+function giris_kutusu_ciz(formAcik = false, mesaj = null) {
+  const kutu = document.getElementById("giris");
+  if (!db) { kutu.hidden = true; return; }
+  kutu.hidden = false;
+  kutu.replaceChildren();
+  if (oturum) {
+    const cikis = el("button", { type: "button", class: "dugme ikincil" }, "Çıkış yap");
+    cikis.addEventListener("click", async () => { await db.auth.signOut(); });
+    kutu.append(el("span", {}, "Giriş yaptın: " + oturum.user.email + " "), cikis);
+    if (!puanVerilebilir) kutu.append(el("p", { class: "hata" }, "Bugünün menüsü gelince puan verebilirsin."));
+    return;
+  }
+  if (!formAcik && !mesaj) {
+    const ac = el("button", { type: "button", class: "dugme" }, "Giriş yap");
+    ac.addEventListener("click", () => giris_kutusu_ciz(true));
+    kutu.append(el("span", {}, "Puan vermek için Boğaziçi e-postanla giriş yap. "), ac);
+    return;
+  }
+  const girdi = el("input", { type: "email", placeholder: "ad.soyad@std.bogazici.edu.tr", autocomplete: "email", required: "" });
+  const form = el("form", {}, girdi, el("button", { type: "submit", class: "dugme" }, "Giriş linki gönder"));
+  kutu.append(el("span", {}, "Boğaziçi e-posta adresini yaz, sana bir giriş linki gönderelim. Şifre yok."), form);
+  if (mesaj) kutu.append(mesaj);
+  form.addEventListener("submit", async (olay) => {
+    olay.preventDefault();
+    const eposta = girdi.value.trim().toLowerCase();
+    if (!BOUN_EPOSTA.test(eposta)) {
+      giris_kutusu_ciz(true, el("p", { class: "hata" }, "Sadece bogazici.edu.tr uzantılı adreslerle giriş yapılabilir."));
+      return;
+    }
+    form.querySelector("button").disabled = true;
+    const { error } = await db.auth.signInWithOtp({
+      email: eposta,
+      options: { emailRedirectTo: location.origin + location.pathname },
+    });
+    giris_kutusu_ciz(true, error
+      ? el("p", { class: "hata" }, "Link gönderilemedi: " + (error.message || "bilinmeyen hata") + ". Biraz sonra tekrar dene.")
+      : el("p", { class: "ok" }, eposta + " adresine giriş linki gönderdik. Linke bu cihazdan tıkla. Gelmediyse gereksiz klasörüne bak."));
+  });
 }
 
 async function basla() {
@@ -182,7 +320,22 @@ async function basla() {
     sekmeler.append(d);
   }
   const acik = menu.ogunler.some(o => o.no === simdiki_ogun()) ? simdiki_ogun() : menu.ogunler[0]?.no;
+  puanVerilebilir = menu.tarih === bugun_istanbul();
+  menuYemekleri = [...new Set(menu.ogunler.flatMap(o => o.kartlar.flatMap(k => k.bolumler.flatMap(b =>
+    b.yemekler.filter(y => puanlanabilir_mi(b.ad, y.ad)).map(y => y.id)))))];
   ogun_goster(menu, acik);
+
+  if (db) {
+    const { data } = await db.auth.getSession();
+    oturum = data.session;
+    db.auth.onAuthStateChange((_olay, yeni) => {
+      const degisti = (oturum?.user?.id) !== (yeni?.user?.id);
+      oturum = yeni;
+      if (degisti) { giris_kutusu_ciz(); benim_puanlarimi_getir(); }
+    });
+    giris_kutusu_ciz();
+    await Promise.all([ortalamalari_getir(), benim_puanlarimi_getir()]);
+  }
 }
 
 basla();
