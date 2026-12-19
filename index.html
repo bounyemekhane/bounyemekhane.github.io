@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boğaziçi Yemekhane</title>
+<meta name="description" content="Boğaziçi Üniversitesi yemekhanesinin günlük menüsü, yemek puanları ve kampüs durumu.">
+<style>
+  :root {
+    --mavi: #0b3c6f;
+    --mavi-acik: #e8f0f9;
+    --zemin: #f6f4ef;
+    --kart: #ffffff;
+    --yazi: #1d232b;
+    --soluk: #66707c;
+    --cizgi: #e3e0d8;
+    --yesil: #2f7d4f;
+    --uyari: #a35b00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--zemin); color: var(--yazi);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header { background: var(--mavi); color: #fff; padding: 18px 16px 14px; }
+  header h1 { margin: 0; font-size: 1.35rem; letter-spacing: .2px; }
+  header p { margin: 4px 0 0; opacity: .85; font-size: .95rem; }
+  main { max-width: 640px; margin: 0 auto; padding: 12px 12px 40px; }
+  .sekmeler { display: flex; gap: 6px; margin: 4px 0 14px; position: sticky; top: 0; background: var(--zemin); padding: 8px 0; z-index: 2; }
+  .sekmeler button {
+    flex: 1; border: 1px solid var(--cizgi); background: var(--kart); color: var(--yazi);
+    padding: 10px 6px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .sekmeler button[aria-selected="true"] { background: var(--mavi); border-color: var(--mavi); color: #fff; }
+  .sekmeler small { display: block; font-weight: 400; font-size: .75rem; opacity: .8; }
+  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+  .kart h2 { margin: 0 0 8px; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .etiket { font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; letter-spacing: .3px; }
+  .etiket.vegan { background: #e5f3ea; color: var(--yesil); }
+  .etiket.paket { background: var(--mavi-acik); color: var(--mavi); }
+  .bolum { margin-top: 10px; }
+  .bolum h3 { margin: 0 0 4px; font-size: .72rem; color: var(--soluk); letter-spacing: .6px; font-weight: 700; }
+  .yemek { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; border-bottom: 1px dashed var(--cizgi); }
+  .bolum .yemek:last-child { border-bottom: 0; }
+  .yemek .kcal { color: var(--soluk); font-size: .82rem; white-space: nowrap; }
+  .not { background: #fff6e8; border: 1px solid #f0d9b5; color: var(--uyari); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: .92rem; }
+  .bos { text-align: center; color: var(--soluk); padding: 30px 10px; }
+  footer { text-align: center; color: var(--soluk); font-size: .82rem; margin-top: 20px; }
+  footer a { color: var(--mavi); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Boğaziçi Yemekhane</h1>
+  <p id="tarih">Menü yükleniyor…</p>
+</header>
+<main>
+  <div id="uyari"></div>
+  <nav class="sekmeler" id="sekmeler" role="tablist"></nav>
+  <section id="icerik"><p class="bos">Menü yükleniyor…</p></section>
+  <footer>
+    Menü kaynağı: <a href="https://yemekhane.bogazici.edu.tr/tr" rel="noopener">yemekhane.bogazici.edu.tr</a><br>
+    <span id="guncelleme"></span>
+  </footer>
+</main>
+
+<script>
+// Pişen yemekler puanlanır: çorba, ana yemek, yardımcı yemek ve tatlılar.
+// İçecek, meyve gibi hazır ürünler puanlanmaz. (Puan düğmeleri sonraki adımda gelecek.)
+const TATLI_KELIMELERI = ["tatlı", "tatlısı", "kemalpaşa", "sütlaç", "puding", "muhallebi", "keşkül", "baklava",
+  "revani", "helva", "kek", "kadayıf", "künefe", "şekerpare", "tulumba", "kazandibi", "aşure", "trileçe",
+  "brownie", "cheesecake", "pasta", "kurabiye", "lokma", "dondurma", "güllaç", "profiterol", "supangle",
+  "tiramisu", "irmik", "lokum", "browni", "magnolia", "waffle"];
+
+// Hangi bölümde olursa olsun puanlanmayan hazır ürünler (paket menüde ayran "yardımcı" sayılabiliyor).
+const HAZIR_URUNLER = ["ayran", "kola", "ice tea", "gazoz", "soda", "limonata", "meyve suyu", "su", "çay", "kahve",
+  "süt", "yoğurt", "meyve", "grissini", "ekmek", "kraker", "cips"];
+
+function puanlanabilir_mi(bolumAdi, yemekAdi) {
+  const ad = yemekAdi.toLocaleLowerCase("tr").trim();
+  if (HAZIR_URUNLER.includes(ad)) return false;
+  const b = bolumAdi.toLocaleUpperCase("tr");
+  if (b.includes("ÇORBA") || b.includes("ANA YEMEK") || b.includes("YARDIMCI")) return true;
+  return TATLI_KELIMELERI.some(k => ad.includes(k));
+}
+
+const OGUN_SAATLERI = { 1: [0, 10 * 60 + 30], 2: [10 * 60 + 30, 14 * 60 + 30], 3: [14 * 60 + 30, 24 * 60] };
+
+function simdiki_ogun() {
+  const s = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
+  const dk = s.getHours() * 60 + s.getMinutes();
+  for (const [no, [bas, son]] of Object.entries(OGUN_SAATLERI)) if (dk >= bas && dk < son) return Number(no);
+  return 2;
+}
+
+function bugun_istanbul() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
+}
+
+function tarih_yazisi(iso) {
+  const [y, a, g] = iso.split("-").map(Number);
+  return new Date(y, a - 1, g).toLocaleDateString("tr-TR", { weekday: "long", day: "numeric", month: "long" });
+}
+
+function el(etiket, ozellik = {}, ...cocuklar) {
+  const e = document.createElement(etiket);
+  for (const [k, v] of Object.entries(ozellik)) {
+    if (k === "class") e.className = v; else e.setAttribute(k, v);
+  }
+  for (const c of cocuklar) if (c != null) e.append(c);
+  return e;
+}
+
+function kart_ciz(kart) {
+  const baslik = el("h2", {}, kart.baslik);
+  const kucuk = kart.baslik.toLocaleLowerCase("tr");
+  if (kucuk.includes("vegan")) baslik.append(el("span", { class: "etiket vegan" }, "VEGAN"));
+  if (kucuk.includes("paket")) baslik.append(el("span", { class: "etiket paket" }, "PAKET"));
+  const k = el("article", { class: "kart" }, baslik);
+  for (const b of kart.bolumler) {
+    const bolum = el("div", { class: "bolum" }, el("h3", {}, b.ad));
+    for (const y of b.yemekler) {
+      const satir = el("div", { class: "yemek", "data-id": y.id }, el("span", {}, y.ad),
+        y.kcal ? el("span", { class: "kcal" }, y.kcal + " kcal") : null);
+      satir.dataset.puanlanabilir = puanlanabilir_mi(b.ad, y.ad) ? "1" : "0";
+      bolum.append(satir);
+    }
+    k.append(bolum);
+  }
+  return k;
+}
+
+function ogun_goster(menu, no) {
+  for (const d of document.querySelectorAll("#sekmeler button"))
+    d.setAttribute("aria-selected", String(Number(d.dataset.no) === no));
+  const icerik = document.getElementById("icerik");
+  icerik.replaceChildren();
+  const ogun = menu.ogunler.find(o => o.no === no);
+  if (!ogun || ogun.kartlar.length === 0) {
+    icerik.append(el("p", { class: "bos" }, "Bu öğün için menü yok."));
+    return;
+  }
+  for (const kart of ogun.kartlar) icerik.append(kart_ciz(kart));
+}
+
+async function basla() {
+  let menu;
+  try {
+    const yanit = await fetch("data/menu.json?t=" + Date.now(), { cache: "no-store" });
+    if (!yanit.ok) throw new Error(yanit.status);
+    menu = await yanit.json();
+  } catch (e) {
+    document.getElementById("tarih").textContent = "Menü yüklenemedi";
+    document.getElementById("icerik").replaceChildren(
+      el("p", { class: "bos" }, "Menüye şu an ulaşılamıyor. Biraz sonra tekrar dene."));
+    return;
+  }
+
+  document.getElementById("tarih").textContent = tarih_yazisi(menu.tarih);
+  if (menu.tarih !== bugun_istanbul()) {
+    document.getElementById("uyari").append(el("div", { class: "not" },
+      "Bugünün menüsü henüz gelmedi. Gösterilen menü " + tarih_yazisi(menu.tarih) + " gününe ait."));
+  }
+  if (menu.cekildi) {
+    const s = new Date(menu.cekildi);
+    document.getElementById("guncelleme").textContent =
+      "Son güncelleme: " + s.toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  }
+
+  const sekmeler = document.getElementById("sekmeler");
+  for (const o of menu.ogunler) {
+    const saat = (o.kartlar.find(k => k.saat) || {}).saat;
+    const d = el("button", { type: "button", role: "tab", "data-no": o.no }, o.ad,
+      saat ? el("small", {}, saat.replace("-", " – ")) : null);
+    d.addEventListener("click", () => ogun_goster(menu, o.no));
+    sekmeler.append(d);
+  }
+  const acik = menu.ogunler.some(o => o.no === simdiki_ogun()) ? simdiki_ogun() : menu.ogunler[0]?.no;
+  ogun_goster(menu, acik);
+}
+
+basla();
+</script>
+</body>
+</html>
