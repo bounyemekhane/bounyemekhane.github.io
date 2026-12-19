@@ -3,97 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boğaziçi Yemekhane</title>
+<title>Ne Yesek? · Boğaziçi yemekhane menüsü</title>
+<meta name="theme-color" content="#FFF8EC">
 <meta name="description" content="Boğaziçi Üniversitesi yemekhanesinin günlük menüsü, yemek puanları ve kampüs durumu.">
 <style>
+  @property --vurgu { syntax: "<color>"; inherits: true; initial-value: #1E7A85; }
+  @property --vurgu-acik { syntax: "<color>"; inherits: true; initial-value: #D7EEF0; }
+  @property --vurgu-yazi { syntax: "<color>"; inherits: true; initial-value: #135A62; }
+  @property --zemin { syntax: "<color>"; inherits: true; initial-value: #F3F4EC; }
   :root {
-    --mavi: #0b3c6f;
-    --mavi-acik: #e8f0f9;
-    --zemin: #f6f4ef;
+    --krem: #FFF8EC;
     --kart: #ffffff;
-    --yazi: #1d232b;
-    --soluk: #66707c;
-    --cizgi: #e3e0d8;
+    --yazi: #22252B;
+    --soluk: #6E6A63;
+    --cizgi: #EDE6D8;
     --yesil: #2f7d4f;
     --uyari: #a35b00;
+    --golge: 0 1px 2px rgba(60, 45, 20, .06), 0 2px 10px rgba(60, 45, 20, .05);
+    /* Öğle (Boğaz mavisi) varsayılan */
+    --vurgu: #1E7A85; --vurgu-acik: #D7EEF0; --vurgu-yazi: #135A62; --vurgu-ustu: #ffffff; --zemin: #F3F4EC;
+    --gecis: --vurgu .6s ease, --vurgu-acik .6s ease, --vurgu-yazi .6s ease, --zemin .6s ease;
   }
+  body[data-ogun="1"] { --vurgu: #F2B705; --vurgu-acik: #FCE7A6; --vurgu-yazi: #8A6500; --vurgu-ustu: #3B2C00; --zemin: #FFF4D9; }
+  body[data-ogun="2"] { --vurgu: #1E7A85; --vurgu-acik: #D7EEF0; --vurgu-yazi: #135A62; --vurgu-ustu: #ffffff; --zemin: #EEF5F1; }
+  body[data-ogun="3"] { --vurgu: #6B55B5; --vurgu-acik: #E6E0F8; --vurgu-yazi: #4A3A8C; --vurgu-ustu: #ffffff; --zemin: #F2EEF9; }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
+  html { background: var(--krem); }
   body {
-    margin: 0; background: var(--zemin); color: var(--yazi);
+    margin: 0; min-height: 100vh; background: var(--zemin); color: var(--yazi);
     font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    transition: var(--gecis);
   }
-  header { background: var(--mavi); color: #fff; padding: 18px 16px 14px; }
-  header h1 { margin: 0; font-size: 1.35rem; letter-spacing: .2px; }
-  header p { margin: 4px 0 0; opacity: .85; font-size: .95rem; }
-  main { max-width: 640px; margin: 0 auto; padding: 12px 12px 40px; }
-  .sekmeler { display: flex; gap: 6px; margin: 4px 0 14px; position: sticky; top: 0; background: var(--zemin); padding: 8px 0; z-index: 2; }
+  button { font: inherit; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; }
+
+  /* ---------- Kapak ---------- */
+  .kapak {
+    position: fixed; inset: 0; z-index: 30; background: var(--krem); overflow-y: auto;
+    display: flex; align-items: center; justify-content: center; padding: 24px 20px;
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .kapak.kapaniyor { opacity: 0; transform: scale(1.02); pointer-events: none; }
+  .kapak-ic { width: 100%; max-width: 420px; text-align: center; animation: yukari .5s ease both; }
+  .logo { display: inline-grid; place-items: center; width: 92px; height: 92px; border-radius: 26px; background: #1E7A85; color: #fff; box-shadow: 0 8px 24px rgba(30, 122, 133, .25); }
+  .logo svg { width: 46px; height: 46px; }
+  .kapak h1 { margin: 22px 0 6px; font-size: 2.1rem; letter-spacing: -.3px; }
+  .kapak .aciklama { margin: 0 auto 18px; color: var(--soluk); font-size: 1.02rem; max-width: 360px; }
+  .rozetler { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+  .rozetler span { padding: 5px 14px; border-radius: 99px; font-size: .9rem; }
+  .rozetler .r1 { background: #FCE7A6; color: #6B4E00; }
+  .rozetler .r2 { background: #D7EEF0; color: #135A62; }
+  .rozetler .r3 { background: #E6E0F8; color: #4A3A8C; }
+  .buyuk-dugme { display: block; width: 100%; border: 0; border-radius: 16px; padding: 16px; font-size: 1.08rem; font-weight: 700; cursor: pointer; background: #1E7A85; color: #fff; transition: transform .12s ease, filter .12s ease; }
+  .buyuk-dugme:active { transform: scale(.98); }
+  .buyuk-dugme:hover { filter: brightness(1.06); }
+  .metin-dugme { display: inline-block; margin-top: 14px; border: 0; background: none; color: #1E7A85; font-weight: 700; font-size: 1.02rem; padding: 10px 14px; cursor: pointer; }
+  .kapak .resmi-degil { margin: 22px 0 0; font-size: .8rem; color: #9A948A; }
+
+  /* ---------- Üst kısım ---------- */
+  header { max-width: 640px; margin: 0 auto; padding: 18px 16px 6px; display: flex; align-items: center; gap: 12px; }
+  header .logo { width: 44px; height: 44px; border-radius: 13px; box-shadow: none; background: var(--vurgu); color: var(--vurgu-ustu); }
+  header .logo svg { width: 24px; height: 24px; }
+  header h1 { margin: 0; font-size: 1.3rem; letter-spacing: -.2px; line-height: 1.15; }
+  header p { margin: 1px 0 0; color: var(--soluk); font-size: .9rem; }
+  main { max-width: 640px; margin: 0 auto; padding: 8px 12px 40px; }
+
+  /* ---------- Öğün sekmeleri ---------- */
+  .sekmeler { display: flex; gap: 6px; margin: 4px -12px 8px; position: sticky; top: 0; background: var(--zemin); padding: 10px 12px; z-index: 5; }
   .sekmeler button {
-    flex: 1; border: 1px solid var(--cizgi); background: var(--kart); color: var(--yazi);
-    padding: 10px 6px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer;
+    flex: 1; border: 0; background: var(--kart); color: var(--soluk); box-shadow: var(--golge);
+    padding: 10px 6px; border-radius: 14px; font-weight: 700; cursor: pointer;
+    transition: transform .12s ease;
   }
-  .sekmeler button[aria-selected="true"] { background: var(--mavi); border-color: var(--mavi); color: #fff; }
-  .sekmeler small { display: block; font-weight: 400; font-size: .75rem; opacity: .8; }
-  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
-  .kart h2 { margin: 0 0 8px; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .etiket { font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; letter-spacing: .3px; }
-  .etiket.vegan { background: #e5f3ea; color: var(--yesil); }
-  .etiket.paket { background: var(--mavi-acik); color: var(--mavi); }
-  .bolum { margin-top: 10px; }
-  .bolum h3 { margin: 0 0 4px; font-size: .72rem; color: var(--soluk); letter-spacing: .6px; font-weight: 700; }
-  .yemek { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; border-bottom: 1px dashed var(--cizgi); }
-  .bolum .yemek:last-child { border-bottom: 0; }
-  .yemek .kcal { color: var(--soluk); font-size: .82rem; white-space: nowrap; }
-  .giris { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; font-size: .93rem; }
-  .giris form { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-  .giris input { flex: 1 1 200px; padding: 10px 12px; border: 1px solid var(--cizgi); border-radius: 10px; font: inherit; }
-  .dugme { border: 0; background: var(--mavi); color: #fff; padding: 10px 14px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; }
-  .dugme.ikincil { background: transparent; color: var(--mavi); padding: 4px 6px; font-weight: 500; text-decoration: underline; }
+  .sekmeler button:active { transform: scale(.97); }
+  .sekmeler button[aria-selected="true"] { background: var(--vurgu); color: var(--vurgu-ustu); }
+  .sekmeler small { display: block; font-weight: 400; font-size: .74rem; opacity: .8; }
+
+  /* ---------- Menü kartları ---------- */
+  .grup { margin: 14px 0 6px; }
+  .grup-baslik { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 4px 8px; font-size: .95rem; font-weight: 700; color: var(--yazi); }
+  .grup-baslik .saat { font-weight: 400; color: var(--soluk); font-size: .82rem; }
+  .etiket { font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; letter-spacing: .4px; }
+  .etiket.vegan { background: #e1f2e6; color: var(--yesil); }
+  .etiket.paket { background: var(--vurgu-acik); color: var(--vurgu-yazi); }
+  .yemek-kart {
+    display: flex; align-items: center; gap: 12px; background: var(--kart); border-radius: 18px;
+    padding: 13px 16px; margin-bottom: 8px; box-shadow: var(--golge); animation: yukari .35s ease both;
+  }
+  .yemek-kart .sol { flex: 1; min-width: 0; }
+  .yemek-kart .tur { font-size: .72rem; letter-spacing: .5px; color: var(--vurgu-yazi); text-transform: uppercase; }
+  .yemek-kart .ad { font-size: 1.08rem; font-weight: 700; line-height: 1.25; }
+  .yemek-kart .kcal { color: var(--soluk); font-size: .8rem; font-weight: 400; margin-left: 4px; white-space: nowrap; }
+  .yemek-kart.sade { padding-top: 10px; padding-bottom: 10px; }
+  .yemek-kart.sade .ad { font-size: 1rem; font-weight: 600; }
+  .ortalama-rozet {
+    flex: none; min-width: 52px; text-align: center; border-radius: 14px; padding: 6px 10px 5px;
+    background: var(--vurgu-acik); color: var(--vurgu-yazi);
+  }
+  .ortalama-rozet b { display: block; font-size: 1.15rem; line-height: 1.1; }
+  .ortalama-rozet small { display: block; font-size: .66rem; opacity: .8; white-space: nowrap; }
+  .ortalama-rozet.yok { background: #F3F0EA; color: #A39D92; }
+  .ortalama-rozet.yukleniyor { color: transparent; }
+  .ortalama-rozet.yeni { animation: tik .4s ease; }
+
+  /* Yıldızlar */
+  .yildizlar { display: flex; gap: 0; margin: 4px 0 -4px -5px; }
+  .yildizlar button { border: 0; background: none; padding: 3px 5px; font-size: 1.4rem; line-height: 1; color: #DDD6C8; cursor: pointer; transition: color .2s ease; }
+  .yildizlar button.dolu { color: #F0A500; }
+  .yildizlar button:disabled { cursor: default; }
+  .yildizlar button.zipla { animation: zipla .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+
+  /* İskelet kartlar */
+  .iskelet { pointer-events: none; }
+  .iskelet .cubuk, .yukleniyor {
+    background: linear-gradient(90deg, #EFEBE3 0%, #F8F5EF 40%, #EFEBE3 80%) 0 0 / 300% 100%;
+    animation: parilti 1.3s linear infinite;
+  }
+  .iskelet .cubuk { border-radius: 8px; height: 12px; }
+  .iskelet .cubuk.kisa { width: 28%; height: 9px; margin-bottom: 8px; }
+  .iskelet .cubuk.uzun { width: 62%; height: 15px; }
+  .iskelet .ortalama-rozet { height: 44px; }
+
+  /* ---------- Giriş kutusu ---------- */
+  .giris { background: var(--kart); border-radius: 18px; padding: 12px 16px; margin-bottom: 10px; font-size: .93rem; box-shadow: var(--golge); }
+  .giris form { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .giris input { flex: 1 1 200px; padding: 11px 13px; border: 1.5px solid var(--cizgi); border-radius: 12px; font: inherit; background: #FFFDF9; }
+  .giris input:focus { border-color: var(--vurgu); outline: none; }
+  .dugme { border: 0; background: var(--vurgu); color: var(--vurgu-ustu); padding: 10px 16px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+  .dugme:disabled { opacity: .6; }
+  .dugme.ikincil { background: transparent; color: var(--vurgu-yazi); padding: 4px 6px; font-weight: 600; text-decoration: underline; }
+  .giris .satir { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .giris .hata { color: #b3261e; margin: 6px 0 0; }
   .giris .ok { color: var(--yesil); margin: 6px 0 0; }
-  .yemek { flex-wrap: wrap; }
-  .puan { flex-basis: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
-  .yildizlar { display: flex; gap: 2px; }
-  .yildizlar button { border: 0; background: none; padding: 2px 3px; font-size: 1.45rem; line-height: 1; color: #d6d2c8; cursor: pointer; }
-  .yildizlar button.dolu { color: #e0a100; }
-  .yildizlar button:disabled { cursor: default; }
-  .ortalama { color: var(--soluk); font-size: .82rem; white-space: nowrap; }
-  .durum { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
-  .durum h2 { margin: 0 0 8px; font-size: 1rem; }
+
+  /* ---------- Kampüs durumu ---------- */
+  .durum { background: var(--kart); border-radius: 18px; padding: 14px 16px; margin-bottom: 4px; box-shadow: var(--golge); }
+  .durum h2 { margin: 0 0 10px; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+  .durum h2::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2FA866; box-shadow: 0 0 0 4px #DDF2E5; }
   .kampusler { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 6px; scrollbar-width: none; }
   .kampusler::-webkit-scrollbar { display: none; }
-  .kampusler button { flex: none; border: 1px solid var(--cizgi); background: var(--zemin); color: var(--yazi); padding: 6px 10px; border-radius: 99px; font: inherit; font-size: .85rem; cursor: pointer; }
-  .kampusler button[aria-pressed="true"] { background: var(--mavi); border-color: var(--mavi); color: #fff; }
-  .durum-satir { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px dashed var(--cizgi); flex-wrap: wrap; }
+  .kampusler button { flex: none; border: 0; background: #F5F1E9; color: var(--yazi); padding: 7px 12px; border-radius: 99px; font-size: .85rem; cursor: pointer; }
+  .kampusler button[aria-pressed="true"] { background: var(--vurgu); color: var(--vurgu-ustu); font-weight: 600; }
+  .durum-satir { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-top: 1px solid #F3EEE4; flex-wrap: wrap; }
   .durum-satir .ad { font-weight: 600; }
   .durum-satir .bilgi { display: block; font-weight: 400; font-size: .8rem; color: var(--soluk); }
   .secenekler { display: flex; gap: 4px; }
-  .secenekler button { border: 1px solid var(--cizgi); background: var(--kart); color: var(--yazi); padding: 7px 10px; border-radius: 9px; font: inherit; font-size: .85rem; cursor: pointer; }
+  .secenekler button { border: 1.5px solid var(--cizgi); background: var(--kart); color: var(--yazi); padding: 6px 11px; border-radius: 11px; font-size: .85rem; cursor: pointer; }
   .secenekler button.secili.iyi { background: #e5f3ea; border-color: var(--yesil); color: var(--yesil); font-weight: 600; }
   .secenekler button.secili.orta { background: #fff6e8; border-color: #e0a100; color: var(--uyari); font-weight: 600; }
   .secenekler button.secili.kotu { background: #fdecea; border-color: #b3261e; color: #b3261e; font-weight: 600; }
   .durum .ipucu { font-size: .8rem; color: var(--soluk); margin: 6px 0 0; }
-  #bildirim { position: fixed; left: 12px; right: 12px; bottom: 16px; max-width: 616px; margin: 0 auto; background: #1d232b; color: #fff; border-radius: 12px; padding: 12px 14px; z-index: 10; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+
+  /* ---------- Bildirimler ---------- */
+  #bildirim { position: fixed; left: 12px; right: 12px; bottom: 16px; max-width: 616px; margin: 0 auto; background: #2A2620; color: #fff; border-radius: 14px; padding: 12px 14px; z-index: 20; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
   #bildirim small { display: block; opacity: .7; margin-top: 4px; font-size: .75rem; word-break: break-word; }
-  .not { background: #fff6e8; border: 1px solid #f0d9b5; color: var(--uyari); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; font-size: .92rem; }
+  #tost {
+    position: fixed; left: 50%; bottom: 22px; z-index: 21; display: flex; align-items: center; gap: 8px;
+    background: var(--vurgu); color: var(--vurgu-ustu); font-weight: 700; padding: 10px 18px 10px 14px; border-radius: 99px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.18); transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+    transition: opacity .25s ease, transform .3s cubic-bezier(.3, 1.4, .5, 1);
+  }
+  #tost.gorunur { opacity: 1; transform: translate(-50%, 0); }
+  #tost svg { width: 18px; height: 18px; }
+  .not { background: #FFF3DF; color: var(--uyari); border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; font-size: .92rem; }
   .bos { text-align: center; color: var(--soluk); padding: 30px 10px; }
-  footer { text-align: center; color: var(--soluk); font-size: .82rem; margin-top: 20px; }
-  footer a { color: var(--mavi); }
+  footer { text-align: center; color: var(--soluk); font-size: .82rem; margin-top: 24px; }
+  footer a { color: var(--vurgu-yazi); }
   .notlar { text-align: left; margin-top: 18px; border-top: 1px solid var(--cizgi); padding-top: 12px; line-height: 1.5; }
   .notlar p { margin: 0 0 10px; }
+
+  @keyframes yukari { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes parilti { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+  @keyframes zipla { 0% { transform: scale(1); } 40% { transform: scale(1.45) rotate(-12deg); } 100% { transform: scale(1); } }
+  @keyframes tik { 0% { transform: scale(1); } 45% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
 </style>
 </head>
-<body>
+<body data-ogun="2">
+<div id="kapak" class="kapak" hidden role="dialog" aria-modal="true" aria-labelledby="kapak-baslik">
+  <div class="kapak-ic">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7"/><path d="M4.5 3v4.5a2.5 2.5 0 0 0 5 0V3"/><path d="M7 10v11"/><path d="M17 21V3c-2.2 1-3.5 3.6-3.5 7v3.5H17"/></svg></span>
+    <h1 id="kapak-baslik">Ne Yesek?</h1>
+    <p class="aciklama">Yemekhaneye gitmeden önce bak: bugünün menüsü, öğrenci puanları, paket ve tatlı durumu.</p>
+    <div class="rozetler"><span class="r1">Menü</span><span class="r2">Puanlar</span><span class="r3">Paket ve tatlı durumu</span></div>
+    <button type="button" class="buyuk-dugme" id="kapak-giris">Boun mailinle giriş yap</button>
+    <button type="button" class="metin-dugme" id="kapak-gez">Şimdilik menüye göz at</button>
+    <p class="resmi-degil">Öğrenciler tarafından yapılmıştır, resmi site değildir.</p>
+  </div>
+</div>
+<script>
+  // Kapak sadece ilk ziyarette (ve giriş linkiyle dönülmediyse) görünür.
+  try {
+    if (!localStorage.getItem("kapakGoruldu") && !/access_token|error_description/.test(location.hash))
+      document.getElementById("kapak").hidden = false;
+  } catch (e) {}
+</script>
 <header>
-  <h1>Boğaziçi Yemekhane</h1>
-  <p id="tarih">Menü yükleniyor…</p>
+  <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7"/><path d="M4.5 3v4.5a2.5 2.5 0 0 0 5 0V3"/><path d="M7 10v11"/><path d="M17 21V3c-2.2 1-3.5 3.6-3.5 7v3.5H17"/></svg></span>
+  <div>
+    <h1>Ne Yesek?</h1>
+    <p id="tarih">Menü yükleniyor…</p>
+  </div>
 </header>
 <main>
   <div id="uyari"></div>
   <div id="giris" class="giris" hidden></div>
   <section id="durum" class="durum" hidden></section>
   <nav class="sekmeler" id="sekmeler" role="tablist"></nav>
-  <section id="icerik"><p class="bos">Menü yükleniyor…</p></section>
+  <section id="icerik" aria-busy="true"></section>
   <footer>
     Menü kaynağı: <a href="https://yemekhane.bogazici.edu.tr/tr" rel="noopener">yemekhane.bogazici.edu.tr</a><br>
     <span id="guncelleme"></span>
@@ -121,11 +241,17 @@ const TATLI_KELIMELERI = ["tatlı", "tatlısı", "kemalpaşa", "sütlaç", "pudi
 const HAZIR_URUNLER = ["ayran", "kola", "ice tea", "gazoz", "soda", "limonata", "meyve suyu", "su", "çay", "kahve",
   "süt", "yoğurt", "meyve", "grissini", "ekmek", "kraker", "cips"];
 
+const KAHVALTI_PISENLER = ["çorba", "börek", "böreğ", "yumurta", "omlet", "menemen", "patates", "sucuk", "sosis", "pişi",
+  "gözleme", "pankek", "krep", "tost", "poğaça", "açma", "kavurma", "mantar", "kızartma", "haşlama", "fırın",
+  "sahanda", "çılbır", "mıhlama", "kuymak", "lahmacun", "pide", "waffle"];
+
 function puanlanabilir_mi(bolumAdi, yemekAdi) {
   const ad = yemekAdi.toLocaleLowerCase("tr").trim();
   if (HAZIR_URUNLER.includes(ad)) return false;
   const b = bolumAdi.toLocaleUpperCase("tr");
   if (b.includes("ÇORBA") || b.includes("ANA YEMEK") || b.includes("YARDIMCI")) return true;
+  // Kahvaltının tek bölümü "ANA MENÜ": oradaki pişen yemekleri adından tanırız (zeytin, peynir gibi hazırlar hariç).
+  if (b.includes("ANA MENÜ") && KAHVALTI_PISENLER.some(k => ad.includes(k))) return true;
   return TATLI_KELIMELERI.some(k => ad.includes(k));
 }
 
@@ -156,36 +282,68 @@ function el(etiket, ozellik = {}, ...cocuklar) {
   return e;
 }
 
-function kart_ciz(kart) {
-  const baslik = el("h2", {}, kart.baslik);
+// Kartın üstündeki küçük etiket: bölüm adı (ör. ÇORBA). Kahvaltının tek bölümü "ANA MENÜ" olduğundan orada etiket yok.
+function tur_yazisi(bolumAdi, yemekAdi) {
+  const b = bolumAdi.replace(/\s*\(VEGAN\)\s*/i, "").trim();
+  if (b.toLocaleUpperCase("tr") === "ANA MENÜ") return "";
+  if (b.toLocaleUpperCase("tr").includes("SEÇMELİ") && TATLI_KELIMELERI.some(k => yemekAdi.toLocaleLowerCase("tr").includes(k))) return "Tatlı";
+  return b;
+}
+
+function kart_ciz(kart, gecikme) {
+  const baslik = el("div", { class: "grup-baslik" }, kart.baslik);
   const kucuk = kart.baslik.toLocaleLowerCase("tr");
   if (kucuk.includes("vegan")) baslik.append(el("span", { class: "etiket vegan" }, "VEGAN"));
   if (kucuk.includes("paket")) baslik.append(el("span", { class: "etiket paket" }, "PAKET"));
-  const k = el("article", { class: "kart" }, baslik);
+  if (kart.saat) baslik.append(el("span", { class: "saat" }, kart.saat.replace("-", " – ")));
+  const grup = el("section", { class: "grup" }, baslik);
   for (const b of kart.bolumler) {
-    const bolum = el("div", { class: "bolum" }, el("h3", {}, b.ad));
     for (const y of b.yemekler) {
-      const satir = el("div", { class: "yemek", "data-id": y.id }, el("span", {}, y.ad),
-        y.kcal ? el("span", { class: "kcal" }, y.kcal + " kcal") : null);
-      if (puanlanabilir_mi(b.ad, y.ad)) satir.append(puan_satiri(y.id));
-      bolum.append(satir);
+      const puanli = puanlanabilir_mi(b.ad, y.ad);
+      const tur = tur_yazisi(b.ad, y.ad);
+      const sol = el("div", { class: "sol" },
+        tur ? el("div", { class: "tur" }, tur) : null,
+        el("div", { class: "ad" }, y.ad, y.kcal ? el("span", { class: "kcal" }, y.kcal + " kcal") : null));
+      const k = el("article", { class: "yemek-kart" + (puanli ? "" : " sade"), "data-id": y.id }, sol);
+      k.style.animationDelay = Math.min(gecikme.n++ * 30, 400) + "ms";
+      if (puanli) {
+        sol.append(puan_satiri(y.id));
+        k.append(el("div", { class: "ortalama-rozet", "data-rozet-id": y.id }));
+      }
+      grup.append(k);
     }
-    k.append(bolum);
   }
-  return k;
+  return grup;
+}
+
+function iskelet_goster() {
+  const icerik = document.getElementById("icerik");
+  icerik.replaceChildren();
+  for (let i = 0; i < 4; i++) {
+    icerik.append(el("div", { class: "yemek-kart iskelet", "aria-hidden": "true" },
+      el("div", { class: "sol" }, el("div", { class: "cubuk kisa" }), el("div", { class: "cubuk uzun" })),
+      el("div", { class: "ortalama-rozet yukleniyor" })));
+  }
+}
+
+function tema_ayarla(no) {
+  document.body.dataset.ogun = String(no);
 }
 
 function ogun_goster(menu, no) {
+  tema_ayarla(no);
   for (const d of document.querySelectorAll("#sekmeler button"))
     d.setAttribute("aria-selected", String(Number(d.dataset.no) === no));
   const icerik = document.getElementById("icerik");
   icerik.replaceChildren();
+  icerik.removeAttribute("aria-busy");
   const ogun = menu.ogunler.find(o => o.no === no);
   if (!ogun || ogun.kartlar.length === 0) {
     icerik.append(el("p", { class: "bos" }, "Bu öğün için menü yok."));
     return;
   }
-  for (const kart of ogun.kartlar) icerik.append(kart_ciz(kart));
+  const gecikme = { n: 0 };
+  for (const kart of ogun.kartlar) icerik.append(kart_ciz(kart, gecikme));
   puanlari_boya();
 }
 
@@ -200,6 +358,8 @@ const benimPuanlarim = {};  // yemek_id -> 1..5
 const ortalamalar = {};     // yemek_id -> {ortalama, oy_sayisi}
 let menuYemekleri = [];
 let dbHazir = false;          // veritabanı kurulu ve cevap veriyor mu
+let ortalamaDenendi = false;  // ortalamalar en az bir kez istendi mi (rozet iskeleti için)
+let girisBekliyor = false;    // kapakta "giriş yap"a basıldı, veritabanı hazır olunca form açılacak
 
 function puan_satiri(id) {
   const yildizlar = el("div", { class: "yildizlar", role: "group", "aria-label": "Puan ver" });
@@ -208,7 +368,33 @@ function puan_satiri(id) {
     d.addEventListener("click", () => puan_ver(id, i));
     yildizlar.append(d);
   }
-  return el("div", { class: "puan", "data-puan-id": id }, yildizlar, el("span", { class: "ortalama" }));
+  return el("div", { class: "puan", "data-puan-id": id }, yildizlar);
+}
+
+function yildiz_animasyonu(id, puan) {
+  const satir = document.querySelector('[data-puan-id="' + id + '"]');
+  if (!satir) return;
+  for (const d of satir.querySelectorAll("button")) {
+    d.classList.remove("zipla");
+    const n = Number(d.dataset.puan);
+    if (n <= puan) {
+      void d.offsetWidth; // animasyonu yeniden başlat
+      d.style.animationDelay = (n - 1) * 45 + "ms";
+      d.classList.add("zipla");
+    }
+  }
+}
+
+const TIK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function tost(metin) {
+  let t = document.getElementById("tost");
+  if (!t) { t = el("div", { id: "tost", role: "status", "aria-live": "polite" }); document.body.append(t); }
+  t.innerHTML = TIK;
+  t.append(metin);
+  void t.offsetWidth;
+  t.classList.add("gorunur");
+  clearTimeout(t._zaman);
+  t._zaman = setTimeout(() => t.classList.remove("gorunur"), 1800);
 }
 
 function puanlari_boya() {
@@ -220,16 +406,24 @@ function puanlari_boya() {
       d.classList.toggle("dolu", Number(d.dataset.puan) <= benim);
       d.disabled = !db || !puanVerilebilir;
     }
+  }
+  for (const r of document.querySelectorAll("[data-rozet-id]")) {
+    const id = Number(r.dataset.rozetId);
+    r.hidden = !db || (ortalamaDenendi && !dbHazir);
+    if (!ortalamaDenendi) { r.className = "ortalama-rozet yukleniyor"; r.replaceChildren(el("b", {}, "–")); continue; }
     const o = ortalamalar[id];
-    satir.querySelector(".ortalama").textContent = o
-      ? "Ort. " + String(o.ortalama).replace(".", ",") + " · " + o.oy_sayisi + " oy"
-      : (db ? "Henüz oy yok" : "");
+    const yazi = o ? Number(o.ortalama).toFixed(1).replace(".", ",") : "–";
+    const eski = r.querySelector("b")?.textContent;
+    r.className = "ortalama-rozet" + (o ? "" : " yok") + (eski && eski !== "–" && eski !== yazi ? " yeni" : "");
+    r.title = o ? "Ortalama " + yazi + ", " + o.oy_sayisi + " oy" : "Henüz oy yok";
+    r.replaceChildren(el("b", {}, yazi), el("small", {}, o ? o.oy_sayisi + " oy" : "oy yok"));
   }
 }
 
 async function ortalamalari_getir() {
   if (!db || menuYemekleri.length === 0) return;
   const { data, error } = await db.rpc("yemek_ortalamalari", { yemekler: menuYemekleri });
+  ortalamaDenendi = true;
   if (error) {
     console.warn("Ortalamalar alınamadı", error);
     if (!dbHazir) { puanlari_boya(); giris_kutusu_ciz(); }
@@ -237,7 +431,11 @@ async function ortalamalari_getir() {
   }
   const ilkKez = !dbHazir;
   dbHazir = true;
-  if (ilkKez) giris_kutusu_ciz();
+  if (ilkKez) {
+    giris_kutusu_ciz(girisBekliyor);
+    if (girisBekliyor) giris_kutusuna_git();
+    girisBekliyor = false;
+  }
   for (const k of Object.keys(ortalamalar)) delete ortalamalar[k];
   for (const r of data) ortalamalar[r.yemek_id] = r;
   puanlari_boya();
@@ -286,15 +484,23 @@ async function oturumla_yaz(istek) {
   return "oturum";
 }
 
+function giris_kutusuna_git() {
+  const kutu = document.getElementById("giris");
+  if (kutu.hidden) return;
+  kutu.scrollIntoView({ behavior: "smooth", block: "center" });
+  kutu.querySelector("input")?.focus({ preventScroll: true });
+}
+
 async function puan_ver(id, puan) {
   if (!oturum) {
     giris_kutusu_ciz(true);
-    document.getElementById("giris").scrollIntoView({ behavior: "smooth", block: "center" });
+    giris_kutusuna_git();
     return;
   }
   const onceki = benimPuanlarim[id];
   benimPuanlarim[id] = puan;
   puanlari_boya();
+  yildiz_animasyonu(id, puan);
   const error = await oturumla_yaz(() => db.from("puanlar").upsert(
     { yemek_id: id, puan, tarih: bugun_istanbul() },
     { onConflict: "kullanici,yemek_id,tarih" }));
@@ -304,6 +510,7 @@ async function puan_ver(id, puan) {
     if (error !== "oturum") bildir("Puan kaydedilemedi. Lütfen tekrar dene.", error);
     return;
   }
+  tost("Kaydedildi");
   ortalamalari_getir();
 }
 
@@ -315,14 +522,14 @@ function giris_kutusu_ciz(formAcik = false, mesaj = null) {
   if (oturum) {
     const cikis = el("button", { type: "button", class: "dugme ikincil" }, "Çıkış yap");
     cikis.addEventListener("click", async () => { await db.auth.signOut(); });
-    kutu.append(el("span", {}, "Giriş yaptın: " + oturum.user.email + " "), cikis);
+    kutu.append(el("div", { class: "satir" }, el("span", {}, "Giriş yaptın: " + oturum.user.email), cikis));
     if (!puanVerilebilir) kutu.append(el("p", { class: "hata" }, "Bugünün menüsü gelince puan verebilirsin."));
     return;
   }
   if (!formAcik && !mesaj) {
     const ac = el("button", { type: "button", class: "dugme" }, "Giriş yap");
     ac.addEventListener("click", () => giris_kutusu_ciz(true));
-    kutu.append(el("span", {}, "Puan vermek için Boğaziçi e-postanla giriş yap. "), ac);
+    kutu.append(el("div", { class: "satir" }, el("span", {}, "Puan vermek için Boğaziçi e-postanla giriş yap."), ac));
     return;
   }
   const kayitli = localStorage.getItem("eposta") || "";
@@ -381,6 +588,8 @@ const DURUM_TURLERI = [
   ["tatli", "Tatlı bitti mi?", [["var", "Var", "iyi"], ["bitti", "Bitti", "kotu"]]],
   ["yogunluk", "Yoğunluk", [["bos", "Boş", "iyi"], ["normal", "Normal", "orta"], ["kalabalik", "Kalabalık", "kotu"]]],
 ];
+// Paket yemek yalnızca Güney ve Kuzey'de veriliyor; diğer kampüslerde bu soru gösterilmez.
+const PAKETLI_KAMPUSLER = ["guney", "kuzey"];
 let seciliKampus = localStorage.getItem("kampus") || "guney";
 let durumlar = [];
 let durumMesaji = null;
@@ -404,6 +613,7 @@ function durum_ciz() {
   }
   kutu.append(satirKampus);
   for (const [tur, soru, secenekler] of DURUM_TURLERI) {
+    if (tur === "paket" && !PAKETLI_KAMPUSLER.includes(seciliKampus)) continue;
     const son = durumlar.find(r => r.kampus === seciliKampus && r.tur === tur);
     const etiket = son ? secenekler.find(x => x[0] === son.deger)?.[1] : null;
     const bilgi = son
@@ -447,7 +657,24 @@ async function durum_bildir(tur, deger) {
   await durumlari_getir();
 }
 
+function kapagi_kapat() {
+  const kapak = document.getElementById("kapak");
+  try { localStorage.setItem("kapakGoruldu", "1"); } catch (e) {}
+  if (kapak.hidden) return;
+  kapak.classList.add("kapaniyor");
+  setTimeout(() => { kapak.hidden = true; }, 350);
+}
+
+document.getElementById("kapak-gez").addEventListener("click", kapagi_kapat);
+document.getElementById("kapak-giris").addEventListener("click", () => {
+  kapagi_kapat();
+  if (db && dbHazir) { giris_kutusu_ciz(true); setTimeout(giris_kutusuna_git, 360); }
+  else girisBekliyor = true;
+});
+
 async function basla() {
+  tema_ayarla(simdiki_ogun());
+  iskelet_goster();
   let menu;
   try {
     const yanit = await fetch("data/menu.json?t=" + Date.now(), { cache: "no-store" });
