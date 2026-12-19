@@ -26,6 +26,7 @@ create policy "kendi bildirimini gor" on public.kampus_durumu
   using (kullanici = auth.uid());
 
 -- Boğaziçi e-postasıyla giriş yapan herkes bildirim verebilir; aynı kampüs ve konu için 2 dakikada bir.
+-- İleri tarihli bildirim yok; paket bildirimi yalnızca Güney ve Kuzey için.
 drop policy if exists "bildirim ver" on public.kampus_durumu;
 create policy "bildirim ver" on public.kampus_durumu
   for insert to authenticated
@@ -33,6 +34,8 @@ create policy "bildirim ver" on public.kampus_durumu
     kullanici = auth.uid()
     and public.bogazici_mi()
     and zaman > now() - interval '1 minute'
+    and zaman <= now()
+    and (tur <> 'paket' or kampus in ('guney', 'kuzey'))
     and not exists (
       select 1 from public.kampus_durumu d
       where d.kullanici = auth.uid() and d.kampus = kampus_durumu.kampus and d.tur = kampus_durumu.tur

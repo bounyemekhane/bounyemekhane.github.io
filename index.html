@@ -241,11 +241,17 @@ const TATLI_KELIMELERI = ["tatlı", "tatlısı", "kemalpaşa", "sütlaç", "pudi
 const HAZIR_URUNLER = ["ayran", "kola", "ice tea", "gazoz", "soda", "limonata", "meyve suyu", "su", "çay", "kahve",
   "süt", "yoğurt", "meyve", "grissini", "ekmek", "kraker", "cips"];
 
+const KAHVALTI_PISENLER = ["çorba", "börek", "böreğ", "yumurta", "omlet", "menemen", "patates", "sucuk", "sosis", "pişi",
+  "gözleme", "pankek", "krep", "tost", "poğaça", "açma", "kavurma", "mantar", "kızartma", "haşlama", "fırın",
+  "sahanda", "çılbır", "mıhlama", "kuymak", "lahmacun", "pide", "waffle"];
+
 function puanlanabilir_mi(bolumAdi, yemekAdi) {
   const ad = yemekAdi.toLocaleLowerCase("tr").trim();
   if (HAZIR_URUNLER.includes(ad)) return false;
   const b = bolumAdi.toLocaleUpperCase("tr");
   if (b.includes("ÇORBA") || b.includes("ANA YEMEK") || b.includes("YARDIMCI")) return true;
+  // Kahvaltının tek bölümü "ANA MENÜ": oradaki pişen yemekleri adından tanırız (zeytin, peynir gibi hazırlar hariç).
+  if (b.includes("ANA MENÜ") && KAHVALTI_PISENLER.some(k => ad.includes(k))) return true;
   return TATLI_KELIMELERI.some(k => ad.includes(k));
 }
 
@@ -582,6 +588,8 @@ const DURUM_TURLERI = [
   ["tatli", "Tatlı bitti mi?", [["var", "Var", "iyi"], ["bitti", "Bitti", "kotu"]]],
   ["yogunluk", "Yoğunluk", [["bos", "Boş", "iyi"], ["normal", "Normal", "orta"], ["kalabalik", "Kalabalık", "kotu"]]],
 ];
+// Paket yemek yalnızca Güney ve Kuzey'de veriliyor; diğer kampüslerde bu soru gösterilmez.
+const PAKETLI_KAMPUSLER = ["guney", "kuzey"];
 let seciliKampus = localStorage.getItem("kampus") || "guney";
 let durumlar = [];
 let durumMesaji = null;
@@ -605,6 +613,7 @@ function durum_ciz() {
   }
   kutu.append(satirKampus);
   for (const [tur, soru, secenekler] of DURUM_TURLERI) {
+    if (tur === "paket" && !PAKETLI_KAMPUSLER.includes(seciliKampus)) continue;
     const son = durumlar.find(r => r.kampus === seciliKampus && r.tur === tur);
     const etiket = son ? secenekler.find(x => x[0] === son.deger)?.[1] : null;
     const bilgi = son
