@@ -90,7 +90,7 @@
 <script>
 // ---- Supabase ayarları (anon/publishable anahtar herkese açık olacak şekilde tasarlanmıştır) ----
 const SUPABASE_URL = "https://onlxnjoxlcljoboqlkci.supabase.co";
-const SUPABASE_ANAHTAR = "";  // Supabase > Project Settings > API Keys > anon / publishable key
+const SUPABASE_ANAHTAR = "sb_publishable_Mj8bN_bMtr0JVUOEONnr6g_PG1kdHrl";  // publishable anahtar: herkese açık olması güvenli
 
 // Pişen yemekler puanlanır: çorba, ana yemek, yardımcı yemek ve tatlılar.
 // İçecek, meyve gibi hazır ürünler puanlanmaz.
@@ -181,6 +181,7 @@ let puanVerilebilir = false; // gösterilen menü bugünün menüsü mü
 const benimPuanlarim = {};  // yemek_id -> 1..5
 const ortalamalar = {};     // yemek_id -> {ortalama, oy_sayisi}
 let menuYemekleri = [];
+let dbHazir = false;          // veritabanı kurulu ve cevap veriyor mu
 
 function puan_satiri(id) {
   const yildizlar = el("div", { class: "yildizlar", role: "group", "aria-label": "Puan ver" });
@@ -194,7 +195,7 @@ function puan_satiri(id) {
 
 function puanlari_boya() {
   for (const satir of document.querySelectorAll("[data-puan-id]")) {
-    satir.hidden = !db;
+    satir.hidden = !db || !dbHazir;
     const id = Number(satir.dataset.puanId);
     const benim = benimPuanlarim[id] || 0;
     for (const d of satir.querySelectorAll("button")) {
@@ -211,7 +212,14 @@ function puanlari_boya() {
 async function ortalamalari_getir() {
   if (!db || menuYemekleri.length === 0) return;
   const { data, error } = await db.rpc("yemek_ortalamalari", { yemekler: menuYemekleri });
-  if (error) { console.warn("Ortalamalar alınamadı", error); return; }
+  if (error) {
+    console.warn("Ortalamalar alınamadı", error);
+    if (!dbHazir) { puanlari_boya(); giris_kutusu_ciz(); }
+    return;
+  }
+  const ilkKez = !dbHazir;
+  dbHazir = true;
+  if (ilkKez) giris_kutusu_ciz();
   for (const k of Object.keys(ortalamalar)) delete ortalamalar[k];
   for (const r of data) ortalamalar[r.yemek_id] = r;
   puanlari_boya();
@@ -249,7 +257,7 @@ async function puan_ver(id, puan) {
 
 function giris_kutusu_ciz(formAcik = false, mesaj = null) {
   const kutu = document.getElementById("giris");
-  if (!db) { kutu.hidden = true; return; }
+  if (!db || !dbHazir) { kutu.hidden = true; return; }
   kutu.hidden = false;
   kutu.replaceChildren();
   if (oturum) {
