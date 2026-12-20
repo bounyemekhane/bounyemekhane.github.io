@@ -1,0 +1,412 @@
+{
+ "tarih": "2026-12-20",
+ "cekildi": "2026-12-20T12:36+03:00",
+ "kaynak": "https://yemekhane.bogazici.edu.tr/tr",
+ "ogunler": [
+  {
+   "no": 1,
+   "ad": "Kahvaltı",
+   "kartlar": [
+    {
+     "baslik": "Kahvaltı Yemeği",
+     "saat": "08.00-10.30",
+     "bolumler": [
+      {
+       "ad": "ANA MENÜ",
+       "yemekler": [
+        {
+         "id": 870,
+         "ad": "Yumurta",
+         "kcal": null
+        },
+        {
+         "id": 919,
+         "ad": "Çorba",
+         "kcal": null
+        },
+        {
+         "id": 1769,
+         "ad": "Simit",
+         "kcal": null
+        },
+        {
+         "id": 1752,
+         "ad": "Kek",
+         "kcal": null
+        },
+        {
+         "id": 1770,
+         "ad": "Soslu Zeytin",
+         "kcal": null
+        },
+        {
+         "id": 873,
+         "ad": "Siyah Zeytin",
+         "kcal": null
+        },
+        {
+         "id": 871,
+         "ad": "Domates",
+         "kcal": null
+        },
+        {
+         "id": 1652,
+         "ad": "Yeşillik",
+         "kcal": null
+        },
+        {
+         "id": 1650,
+         "ad": "Çeçil Peynir",
+         "kcal": null
+        },
+        {
+         "id": 716,
+         "ad": "Tahin Helva",
+         "kcal": null
+        },
+        {
+         "id": 1089,
+         "ad": "Fındık Ezme",
+         "kcal": null
+        },
+        {
+         "id": 1743,
+         "ad": "Mısır Gevreği+Süt",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "ad": "Öğle",
+   "kartlar": [
+    {
+     "baslik": "Öğle Yemeği",
+     "saat": "11.30-14.30",
+     "bolumler": [
+      {
+       "ad": "ÇORBA",
+       "yemekler": [
+        {
+         "id": 142,
+         "ad": "Vitamin Çorba",
+         "kcal": 145
+        }
+       ]
+      },
+      {
+       "ad": "ANA YEMEK",
+       "yemekler": [
+        {
+         "id": 992,
+         "ad": "Etli Bezelye Yemeği",
+         "kcal": 255
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 592,
+         "ad": "Sade Pirinç Pilavı",
+         "kcal": 276
+        },
+        {
+         "id": 391,
+         "ad": "Şark Pilavı",
+         "kcal": 274
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 65,
+         "ad": "Yoğurt",
+         "kcal": null
+        },
+        {
+         "id": 568,
+         "ad": "Gazoz",
+         "kcal": null
+        },
+        {
+         "id": 1161,
+         "ad": "Kemalpaşa Tatlı",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "baslik": "Öğlen Vegan Yemeği",
+     "saat": null,
+     "bolumler": [
+      {
+       "ad": "ÇORBA",
+       "yemekler": [
+        {
+         "id": 142,
+         "ad": "Vitamin Çorba",
+         "kcal": 145
+        }
+       ]
+      },
+      {
+       "ad": "ANA YEMEK (VEGAN)",
+       "yemekler": [
+        {
+         "id": 577,
+         "ad": "Bezelye Yemeği",
+         "kcal": 330
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 592,
+         "ad": "Sade Pirinç Pilavı",
+         "kcal": 276
+        },
+        {
+         "id": 391,
+         "ad": "Şark Pilavı",
+         "kcal": 274
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 568,
+         "ad": "Gazoz",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "baslik": "Paket Öğle Yemeği",
+     "saat": null,
+     "bolumler": [
+      {
+       "ad": "ANA YEMEK",
+       "yemekler": [
+        {
+         "id": 357,
+         "ad": "Meksika Köfte",
+         "kcal": 336
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 391,
+         "ad": "Şark Pilavı",
+         "kcal": 274
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 3,
+         "ad": "Ayran",
+         "kcal": null
+        },
+        {
+         "id": 72,
+         "ad": "Meyve",
+         "kcal": null
+        },
+        {
+         "id": 1917,
+         "ad": "Fındıklı Supangle",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "ad": "Akşam",
+   "kartlar": [
+    {
+     "baslik": "Akşam Yemeği",
+     "saat": "16.45-19.15",
+     "bolumler": [
+      {
+       "ad": "ÇORBA",
+       "yemekler": [
+        {
+         "id": 43,
+         "ad": "Krutonlu Domates Çorba",
+         "kcal": 172
+        }
+       ]
+      },
+      {
+       "ad": "ANA YEMEK",
+       "yemekler": [
+        {
+         "id": 37,
+         "ad": "Et Döner",
+         "kcal": 661
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 119,
+         "ad": "Nohutlu Pirinç Pilavı",
+         "kcal": 339
+        },
+        {
+         "id": 211,
+         "ad": "Sebzeli Makarna",
+         "kcal": 225
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 1917,
+         "ad": "Fındıklı Supangle",
+         "kcal": null
+        },
+        {
+         "id": 3,
+         "ad": "Ayran",
+         "kcal": null
+        },
+        {
+         "id": 114,
+         "ad": "Turşu",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "baslik": "Akşam Vegan Yemeği",
+     "saat": null,
+     "bolumler": [
+      {
+       "ad": "ÇORBA",
+       "yemekler": [
+        {
+         "id": 43,
+         "ad": "Krutonlu Domates Çorba",
+         "kcal": 172
+        }
+       ]
+      },
+      {
+       "ad": "ANA YEMEK (VEGAN)",
+       "yemekler": [
+        {
+         "id": 1620,
+         "ad": "Patates Köfte",
+         "kcal": 190
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 119,
+         "ad": "Nohutlu Pirinç Pilavı",
+         "kcal": 339
+        },
+        {
+         "id": 211,
+         "ad": "Sebzeli Makarna",
+         "kcal": 225
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 114,
+         "ad": "Turşu",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "baslik": "Paket Akşam Yemeği",
+     "saat": null,
+     "bolumler": [
+      {
+       "ad": "ANA YEMEK",
+       "yemekler": [
+        {
+         "id": 192,
+         "ad": "Tavuk Fajita",
+         "kcal": 420
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 119,
+         "ad": "Nohutlu Pirinç Pilavı",
+         "kcal": 339
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 427,
+         "ad": "Portakallı Gazoz",
+         "kcal": null
+        },
+        {
+         "id": 72,
+         "ad": "Meyve",
+         "kcal": null
+        },
+        {
+         "id": 1575,
+         "ad": "Kuruyemiş",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
