@@ -1,6 +1,6 @@
 {
- "tarih": "2026-12-25",
- "cekildi": "2026-12-25T13:53+03:00",
+ "tarih": "2026-12-26",
+ "cekildi": "2026-12-26T13:23+03:00",
  "kaynak": "https://yemekhane.bogazici.edu.tr/tr",
  "ogunler": [
   {
@@ -20,23 +20,23 @@
          "kcal": null
         },
         {
-         "id": 207,
-         "ad": "Karışık Kızartma",
-         "kcal": null
-        },
-        {
          "id": 919,
          "ad": "Çorba",
          "kcal": null
         },
         {
-         "id": 875,
-         "ad": "Pişi",
+         "id": 885,
+         "ad": "Patates Kızartması",
          "kcal": null
         },
         {
-         "id": 1770,
-         "ad": "Soslu Zeytin",
+         "id": 1654,
+         "ad": "Peynirli Paçanga Böreği",
+         "kcal": null
+        },
+        {
+         "id": 874,
+         "ad": "Yeşil Zeytin",
          "kcal": null
         },
         {
@@ -45,34 +45,34 @@
          "kcal": null
         },
         {
-         "id": 1690,
-         "ad": "Sivri Biber",
+         "id": 1645,
+         "ad": "Portakal Dilim",
          "kcal": null
         },
         {
-         "id": 871,
-         "ad": "Domates",
+         "id": 880,
+         "ad": "Salatalık",
          "kcal": null
         },
         {
-         "id": 1793,
-         "ad": "Misket Peynir",
+         "id": 872,
+         "ad": "Beyaz Peynir",
          "kcal": null
         },
         {
-         "id": 867,
-         "ad": "Bal",
+         "id": 1632,
+         "ad": "Labne Peynir",
          "kcal": null
         },
         {
-         "id": 879,
-         "ad": "Tereyağı",
+         "id": 946,
+         "ad": "Tahin-Pekmez",
          "kcal": null
         },
         {
          "id": 1743,
          "ad": "Mısır Gevreği+Süt",
-         "kcal": 360
+         "kcal": null
         }
        ]
       }
@@ -92,9 +92,9 @@
        "ad": "ÇORBA",
        "yemekler": [
         {
-         "id": 70,
-         "ad": "Tavuk Suyu Çorba",
-         "kcal": 159
+         "id": 142,
+         "ad": "Vitamin Çorba",
+         "kcal": 145
         }
        ]
       },
@@ -102,9 +102,9 @@
        "ad": "ANA YEMEK",
        "yemekler": [
         {
-         "id": 179,
-         "ad": "Hünkar Beğendi",
-         "kcal": 460
+         "id": 661,
+         "ad": "Kıymalı Yeşil Mercimek",
+         "kcal": 284
         }
        ]
       },
@@ -112,14 +112,14 @@
        "ad": "YARDIMCI YEMEK",
        "yemekler": [
         {
-         "id": 22,
-         "ad": "Bulgur Pilavı",
-         "kcal": 345
+         "id": 6,
+         "ad": "Gül Böreği",
+         "kcal": 400
         },
         {
-         "id": 56,
-         "ad": "Mısırlı Pirinç Pilavı",
-         "kcal": 380
+         "id": 1163,
+         "ad": "Napoliten Makarna",
+         "kcal": null
         }
        ]
       },
@@ -127,18 +127,18 @@
        "ad": "SEÇMELİ",
        "yemekler": [
         {
-         "id": 122,
-         "ad": "Şekerpare",
+         "id": 65,
+         "ad": "Yoğurt",
          "kcal": null
         },
         {
-         "id": 3,
-         "ad": "Ayran",
+         "id": 384,
+         "ad": "Limonata",
          "kcal": null
         },
         {
-         "id": 72,
-         "ad": "Meyve",
+         "id": 1007,
+         "ad": "Magnolia",
          "kcal": null
         }
        ]
@@ -150,12 +150,22 @@
      "saat": null,
      "bolumler": [
       {
+       "ad": "ÇORBA",
+       "yemekler": [
+        {
+         "id": 142,
+         "ad": "Vitamin Çorba",
+         "kcal": 145
+        }
+       ]
+      },
+      {
        "ad": "ANA YEMEK (VEGAN)",
        "yemekler": [
         {
-         "id": 1927,
-         "ad": "Mantar Güveç",
-         "kcal": null
+         "id": 722,
+         "ad": "Yeşil Mercimek Yemeği",
+         "kcal": 217
         }
        ]
       },
@@ -163,14 +173,9 @@
        "ad": "YARDIMCI YEMEK",
        "yemekler": [
         {
-         "id": 22,
-         "ad": "Bulgur Pilavı",
-         "kcal": 345
-        },
-        {
-         "id": 56,
-         "ad": "Mısırlı Pirinç Pilavı",
-         "kcal": 380
+         "id": 1163,
+         "ad": "Napoliten Makarna",
+         "kcal": null
         }
        ]
       },
@@ -178,8 +183,8 @@
        "ad": "SEÇMELİ",
        "yemekler": [
         {
-         "id": 72,
-         "ad": "Meyve",
+         "id": 384,
+         "ad": "Limonata",
          "kcal": null
         }
        ]
@@ -194,8 +199,8 @@
        "ad": "ANA YEMEK",
        "yemekler": [
         {
-         "id": 1961,
-         "ad": "Tavuk Kavurma + Sebze Garnitür",
+         "id": 1191,
+         "ad": "Adana Köfte Sandviç",
          "kcal": null
         }
        ]
@@ -204,9 +209,9 @@
        "ad": "YARDIMCI YEMEK",
        "yemekler": [
         {
-         "id": 56,
-         "ad": "Mısırlı Pirinç Pilavı",
-         "kcal": 380
+         "id": 3,
+         "ad": "Ayran",
+         "kcal": 100
         }
        ]
       },
@@ -214,18 +219,13 @@
        "ad": "SEÇMELİ",
        "yemekler": [
         {
-         "id": 427,
-         "ad": "Portakallı Gazoz",
+         "id": 72,
+         "ad": "Meyve",
          "kcal": null
         },
         {
-         "id": 1761,
-         "ad": "Grissini",
-         "kcal": null
-        },
-        {
-         "id": 1495,
-         "ad": "Meyveli Yoğurt",
+         "id": 1734,
+         "ad": "Magnolya",
          "kcal": null
         }
        ]
@@ -246,9 +246,9 @@
        "ad": "ÇORBA",
        "yemekler": [
         {
-         "id": 31,
-         "ad": "Şehriye Çorba",
-         "kcal": 95
+         "id": 36,
+         "ad": "Süzme Mercimek Çorba",
+         "kcal": 155
         }
        ]
       },
@@ -256,9 +256,9 @@
        "ad": "ANA YEMEK",
        "yemekler": [
         {
-         "id": 1114,
-         "ad": "Paris Soslu Tavuk",
-         "kcal": 284
+         "id": 294,
+         "ad": "Çıtır Tavuk",
+         "kcal": 611
         }
        ]
       },
@@ -266,14 +266,14 @@
        "ad": "YARDIMCI YEMEK",
        "yemekler": [
         {
-         "id": 1935,
-         "ad": "İç Pilav",
+         "id": 1715,
+         "ad": "Mac And Cheese",
          "kcal": null
         },
         {
-         "id": 355,
-         "ad": "Sebzeli Bulgur Pilavı",
-         "kcal": 254
+         "id": 97,
+         "ad": "Havuçlu Pirinç Pilavı",
+         "kcal": 376
         }
        ]
       },
@@ -281,13 +281,13 @@
        "ad": "SEÇMELİ",
        "yemekler": [
         {
-         "id": 65,
-         "ad": "Yoğurt",
+         "id": 558,
+         "ad": "Coleslaw Salata",
          "kcal": null
         },
         {
-         "id": 448,
-         "ad": "Mor Salata",
+         "id": 72,
+         "ad": "Meyve",
          "kcal": null
         },
         {
@@ -307,9 +307,9 @@
        "ad": "ÇORBA",
        "yemekler": [
         {
-         "id": 31,
-         "ad": "Şehriye Çorba",
-         "kcal": 95
+         "id": 36,
+         "ad": "Süzme Mercimek Çorba",
+         "kcal": 155
         }
        ]
       },
@@ -317,9 +317,9 @@
        "ad": "ANA YEMEK (VEGAN)",
        "yemekler": [
         {
-         "id": 572,
-         "ad": "Karnabahar Yemeği",
-         "kcal": null
+         "id": 764,
+         "ad": "Patates Graten",
+         "kcal": 383
         }
        ]
       },
@@ -327,14 +327,9 @@
        "ad": "YARDIMCI YEMEK",
        "yemekler": [
         {
-         "id": 49,
-         "ad": "İç Pilavı",
-         "kcal": 413
-        },
-        {
-         "id": 355,
-         "ad": "Sebzeli Bulgur Pilavı",
-         "kcal": 254
+         "id": 97,
+         "ad": "Havuçlu Pirinç Pilavı",
+         "kcal": 376
         }
        ]
       },
@@ -342,8 +337,8 @@
        "ad": "SEÇMELİ",
        "yemekler": [
         {
-         "id": 448,
-         "ad": "Mor Salata",
+         "id": 72,
+         "ad": "Meyve",
          "kcal": null
         },
         {
@@ -363,9 +358,9 @@
        "ad": "ANA YEMEK",
        "yemekler": [
         {
-         "id": 589,
-         "ad": "Tavuklu Mantar Sote",
-         "kcal": 169
+         "id": 1114,
+         "ad": "Paris Soslu Tavuk",
+         "kcal": 284
         }
        ]
       },
@@ -373,9 +368,9 @@
        "ad": "YARDIMCI YEMEK",
        "yemekler": [
         {
-         "id": 592,
-         "ad": "Sade Pirinç Pilavı",
-         "kcal": 276
+         "id": 97,
+         "ad": "Havuçlu Pirinç Pilavı",
+         "kcal": 376
         }
        ]
       },
@@ -383,18 +378,18 @@
        "ad": "SEÇMELİ",
        "yemekler": [
         {
-         "id": 1732,
-         "ad": "Ice Tea",
+         "id": 568,
+         "ad": "Gazoz",
          "kcal": null
         },
         {
-         "id": 72,
-         "ad": "Meyve",
+         "id": 1495,
+         "ad": "Meyveli Yoğurt",
          "kcal": null
         },
         {
-         "id": 84,
-         "ad": "Trileçe",
+         "id": 1575,
+         "ad": "Kuruyemiş",
          "kcal": null
         }
        ]
