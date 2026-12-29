@@ -1,0 +1,402 @@
+{
+ "tarih": "2026-12-29",
+ "cekildi": "2026-12-29T14:23+03:00",
+ "kaynak": "https://yemekhane.bogazici.edu.tr/tr",
+ "ogunler": [
+  {
+   "no": 1,
+   "ad": "Kahvaltı",
+   "kartlar": [
+    {
+     "baslik": "Kahvaltı Yemeği",
+     "saat": "08.00-10.30",
+     "bolumler": [
+      {
+       "ad": "ANA MENÜ",
+       "yemekler": [
+        {
+         "id": 870,
+         "ad": "Yumurta",
+         "kcal": null
+        },
+        {
+         "id": 1640,
+         "ad": "Açma",
+         "kcal": null
+        },
+        {
+         "id": 883,
+         "ad": "Menemen",
+         "kcal": null
+        },
+        {
+         "id": 1958,
+         "ad": "Puf Börek",
+         "kcal": null
+        },
+        {
+         "id": 873,
+         "ad": "Siyah Zeytin",
+         "kcal": null
+        },
+        {
+         "id": 874,
+         "ad": "Yeşil Zeytin",
+         "kcal": null
+        },
+        {
+         "id": 1659,
+         "ad": "Roka",
+         "kcal": null
+        },
+        {
+         "id": 1642,
+         "ad": "Jülyen Havuç",
+         "kcal": null
+        },
+        {
+         "id": 872,
+         "ad": "Beyaz Peynir",
+         "kcal": null
+        },
+        {
+         "id": 867,
+         "ad": "Bal",
+         "kcal": null
+        },
+        {
+         "id": 879,
+         "ad": "Tereyağı",
+         "kcal": null
+        },
+        {
+         "id": 1743,
+         "ad": "Mısır Gevreği+Süt",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "ad": "Öğle",
+   "kartlar": [
+    {
+     "baslik": "Öğle Yemeği",
+     "saat": "11.30-14.30",
+     "bolumler": [
+      {
+       "ad": "ÇORBA",
+       "yemekler": [
+        {
+         "id": 36,
+         "ad": "Süzme Mercimek Çorba",
+         "kcal": 155
+        }
+       ]
+      },
+      {
+       "ad": "ANA YEMEK",
+       "yemekler": [
+        {
+         "id": 381,
+         "ad": "İçli Köfte",
+         "kcal": 465
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 293,
+         "ad": "Zy. Taze Fasulye",
+         "kcal": 203
+        },
+        {
+         "id": 62,
+         "ad": "Erişte",
+         "kcal": 175
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 216,
+         "ad": "Piyaz",
+         "kcal": null
+        },
+        {
+         "id": 72,
+         "ad": "Meyve",
+         "kcal": null
+        },
+        {
+         "id": 378,
+         "ad": "Kola",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "baslik": "Öğlen Vegan Yemeği",
+     "saat": null,
+     "bolumler": [
+      {
+       "ad": "ANA YEMEK (VEGAN)",
+       "yemekler": [
+        {
+         "id": 352,
+         "ad": "Kabak Kalye",
+         "kcal": 259
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 249,
+         "ad": "Zy.Taze Fasulye",
+         "kcal": 203
+        },
+        {
+         "id": 62,
+         "ad": "Erişte",
+         "kcal": 175
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 72,
+         "ad": "Meyve",
+         "kcal": null
+        },
+        {
+         "id": 378,
+         "ad": "Kola",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "baslik": "Paket Öğle Yemeği",
+     "saat": null,
+     "bolumler": [
+      {
+       "ad": "ANA YEMEK",
+       "yemekler": [
+        {
+         "id": 1321,
+         "ad": "Beğendili Köfte",
+         "kcal": null
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 62,
+         "ad": "Erişte",
+         "kcal": 175
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 378,
+         "ad": "Kola",
+         "kcal": null
+        },
+        {
+         "id": 72,
+         "ad": "Meyve",
+         "kcal": null
+        },
+        {
+         "id": 1761,
+         "ad": "Grissini",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "ad": "Akşam",
+   "kartlar": [
+    {
+     "baslik": "Akşam Yemeği",
+     "saat": "16.45-19.15",
+     "bolumler": [
+      {
+       "ad": "ÇORBA",
+       "yemekler": [
+        {
+         "id": 109,
+         "ad": "Naneli Yoğurt Çorba",
+         "kcal": 154
+        }
+       ]
+      },
+      {
+       "ad": "ANA YEMEK",
+       "yemekler": [
+        {
+         "id": 1101,
+         "ad": "Köri Soslu Tavuk",
+         "kcal": 210
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 1671,
+         "ad": "Zerdeçallı Makarna",
+         "kcal": null
+        },
+        {
+         "id": 1168,
+         "ad": "Bezelyeli Pirinç Pilavı",
+         "kcal": 285
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 69,
+         "ad": "Soda",
+         "kcal": null
+        },
+        {
+         "id": 558,
+         "ad": "Coleslaw Salata",
+         "kcal": null
+        },
+        {
+         "id": 72,
+         "ad": "Meyve",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "baslik": "Akşam Vegan Yemeği",
+     "saat": null,
+     "bolumler": [
+      {
+       "ad": "ANA YEMEK (VEGAN)",
+       "yemekler": [
+        {
+         "id": 1951,
+         "ad": "Nohutlu Pazı Yemeği",
+         "kcal": null
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 778,
+         "ad": "Zerdeçallı Makarna",
+         "kcal": null
+        },
+        {
+         "id": 1168,
+         "ad": "Bezelyeli Pirinç Pilavı",
+         "kcal": 285
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 69,
+         "ad": "Soda",
+         "kcal": null
+        },
+        {
+         "id": 72,
+         "ad": "Meyve",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "baslik": "Paket Akşam Yemeği",
+     "saat": null,
+     "bolumler": [
+      {
+       "ad": "ANA YEMEK",
+       "yemekler": [
+        {
+         "id": 1922,
+         "ad": "Çıtır Tavuk+ Sebze Garnitür",
+         "kcal": null
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 48,
+         "ad": "Soslu Makarna",
+         "kcal": 266
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 378,
+         "ad": "Kola",
+         "kcal": null
+        },
+        {
+         "id": 65,
+         "ad": "Yoğurt",
+         "kcal": null
+        },
+        {
+         "id": 72,
+         "ad": "Meyve",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
