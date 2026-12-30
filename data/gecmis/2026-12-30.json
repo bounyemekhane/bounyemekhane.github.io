@@ -1,0 +1,412 @@
+{
+ "tarih": "2026-12-30",
+ "cekildi": "2026-12-30T13:58+03:00",
+ "kaynak": "https://yemekhane.bogazici.edu.tr/tr",
+ "ogunler": [
+  {
+   "no": 1,
+   "ad": "Kahvaltı",
+   "kartlar": [
+    {
+     "baslik": "Kahvaltı Yemeği",
+     "saat": "08.00-10.30",
+     "bolumler": [
+      {
+       "ad": "ANA MENÜ",
+       "yemekler": [
+        {
+         "id": 870,
+         "ad": "Yumurta",
+         "kcal": null
+        },
+        {
+         "id": 1689,
+         "ad": "Kat Kat",
+         "kcal": null
+        },
+        {
+         "id": 885,
+         "ad": "Patates Kızartması",
+         "kcal": null
+        },
+        {
+         "id": 1769,
+         "ad": "Simit",
+         "kcal": null
+        },
+        {
+         "id": 1770,
+         "ad": "Soslu Zeytin",
+         "kcal": null
+        },
+        {
+         "id": 873,
+         "ad": "Siyah Zeytin",
+         "kcal": null
+        },
+        {
+         "id": 1645,
+         "ad": "Portakal Dilim",
+         "kcal": null
+        },
+        {
+         "id": 1664,
+         "ad": "Köy Biberi",
+         "kcal": null
+        },
+        {
+         "id": 1793,
+         "ad": "Misket Peynir",
+         "kcal": null
+        },
+        {
+         "id": 1646,
+         "ad": "Üçgen Peynir",
+         "kcal": null
+        },
+        {
+         "id": 1138,
+         "ad": "Tahin Pekmez",
+         "kcal": null
+        },
+        {
+         "id": 1743,
+         "ad": "Mısır Gevreği+Süt",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "ad": "Öğle",
+   "kartlar": [
+    {
+     "baslik": "Öğle Yemeği",
+     "saat": "11.30-14.30",
+     "bolumler": [
+      {
+       "ad": "ÇORBA",
+       "yemekler": [
+        {
+         "id": 704,
+         "ad": "Balkabağı Çorbası",
+         "kcal": null
+        }
+       ]
+      },
+      {
+       "ad": "ANA YEMEK",
+       "yemekler": [
+        {
+         "id": 1121,
+         "ad": "Et Fajita",
+         "kcal": 459
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 592,
+         "ad": "Sade Pirinç Pilavı",
+         "kcal": 276
+        },
+        {
+         "id": 22,
+         "ad": "Bulgur Pilavı",
+         "kcal": 345
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 378,
+         "ad": "Kola",
+         "kcal": null
+        },
+        {
+         "id": 265,
+         "ad": "Mevsim Salata",
+         "kcal": null
+        },
+        {
+         "id": 1044,
+         "ad": "Tiramisu",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "baslik": "Öğlen Vegan Yemeği",
+     "saat": null,
+     "bolumler": [
+      {
+       "ad": "ÇORBA",
+       "yemekler": [
+        {
+         "id": 43,
+         "ad": "Krutonlu Domates Çorba",
+         "kcal": 172
+        }
+       ]
+      },
+      {
+       "ad": "ANA YEMEK (VEGAN)",
+       "yemekler": [
+        {
+         "id": 722,
+         "ad": "Yeşil Mercimek Yemeği",
+         "kcal": 217
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 592,
+         "ad": "Sade Pirinç Pilavı",
+         "kcal": 276
+        },
+        {
+         "id": 22,
+         "ad": "Bulgur Pilavı",
+         "kcal": 345
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 378,
+         "ad": "Kola",
+         "kcal": null
+        },
+        {
+         "id": 265,
+         "ad": "Mevsim Salata",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "baslik": "Paket Öğle Yemeği",
+     "saat": null,
+     "bolumler": [
+      {
+       "ad": "ANA YEMEK",
+       "yemekler": [
+        {
+         "id": 314,
+         "ad": "Tas Kebabı",
+         "kcal": 540
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 592,
+         "ad": "Sade Pirinç Pilavı",
+         "kcal": 276
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 1732,
+         "ad": "Ice Tea",
+         "kcal": null
+        },
+        {
+         "id": 1575,
+         "ad": "Kuruyemiş",
+         "kcal": null
+        },
+        {
+         "id": 1044,
+         "ad": "Tiramisu",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "ad": "Akşam",
+   "kartlar": [
+    {
+     "baslik": "Akşam Yemeği",
+     "saat": "16.45-19.15",
+     "bolumler": [
+      {
+       "ad": "ÇORBA",
+       "yemekler": [
+        {
+         "id": 505,
+         "ad": "Çeşmi Nigar Çorba",
+         "kcal": 90
+        }
+       ]
+      },
+      {
+       "ad": "ANA YEMEK",
+       "yemekler": [
+        {
+         "id": 103,
+         "ad": "Kibrit Kebabı",
+         "kcal": 498
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 592,
+         "ad": "Sade Pirinç Pilavı",
+         "kcal": 276
+        },
+        {
+         "id": 611,
+         "ad": "Domates Soslu Makarna",
+         "kcal": 165
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 1178,
+         "ad": "Soğuk Çay",
+         "kcal": null
+        },
+        {
+         "id": 551,
+         "ad": "Kırmızı Pancar Salata",
+         "kcal": null
+        },
+        {
+         "id": 66,
+         "ad": "Elma",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "baslik": "Akşam Vegan Yemeği",
+     "saat": null,
+     "bolumler": [
+      {
+       "ad": "ANA YEMEK (VEGAN)",
+       "yemekler": [
+        {
+         "id": 228,
+         "ad": "Ispanak Yemeği",
+         "kcal": 133
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 592,
+         "ad": "Sade Pirinç Pilavı",
+         "kcal": 276
+        },
+        {
+         "id": 611,
+         "ad": "Domates Soslu Makarna",
+         "kcal": 165
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 1158,
+         "ad": "Soğuk Çay",
+         "kcal": null
+        },
+        {
+         "id": 551,
+         "ad": "Kırmızı Pancar Salata",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "baslik": "Paket Akşam Yemeği",
+     "saat": null,
+     "bolumler": [
+      {
+       "ad": "ANA YEMEK",
+       "yemekler": [
+        {
+         "id": 740,
+         "ad": "Kök Kanat",
+         "kcal": null
+        }
+       ]
+      },
+      {
+       "ad": "YARDIMCI YEMEK",
+       "yemekler": [
+        {
+         "id": 611,
+         "ad": "Domates Soslu Makarna",
+         "kcal": 165
+        }
+       ]
+      },
+      {
+       "ad": "SEÇMELİ",
+       "yemekler": [
+        {
+         "id": 384,
+         "ad": "Limonata",
+         "kcal": null
+        },
+        {
+         "id": 1495,
+         "ad": "Meyveli Yoğurt",
+         "kcal": null
+        },
+        {
+         "id": 72,
+         "ad": "Meyve",
+         "kcal": null
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
